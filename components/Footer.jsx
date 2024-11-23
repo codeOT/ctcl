@@ -63,7 +63,7 @@ const Footer = () => {
         home && "bg-gray-50"
       } flex flex-col items-center w-full font-light`}
     >
-      <footer className="flex flex-col bg-[#4f8c66] px-[10vw] phone:px-[7vw] pb-10 pt-14 text-white gap-10 w-full items-center z-0 text-sm">
+      <footer className="flex flex-col bg-[#4f8c66] px-[10vw] phone:px-[7vw] pb-20 pt-14 text-white gap-10 w-full items-center z-0 text-sm">
         <div className="w-[60%] tab-s:w-[80%] phone:w-full text-center phone:text-left">
           <h2 className="text-3xl tab-s:text-2xl font-medium ">
             Subscribe to our newsletter

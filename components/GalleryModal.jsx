@@ -62,13 +62,10 @@ const GalleryModal = ({ id, images, currentIndex, setCurrentIndex }) => {
       {images && currentIndex != null && (
         <div className="flex flex-col h-full w-full  bg-transparent text-white">
           <div className="absolute top-0 left-0 flex w-full h-full">
-            <Image
+            <img
               className="max-w-full max-h-full flex-shrink object-contain mx-auto "
               src={curImageData().src}
               alt={curImageData().desc}
-              width={0}
-              height={0}
-              sizes="100vw"
             />
           </div>
 
