@@ -127,14 +127,20 @@ const CommodityTradePrices = () => {
                 <p className="whitespace-nowrap uppercase">{commodity.name}</p>
                 <p className="">${commodity.price}</p>
                 <p
-                  className={
+                  className={`${
                     !commodity.d_perc_change.startsWith("-")
                       ? "text-primary"
                       : "text-red-500"
-                  }
+                  } flex items-center`}
                 >
-                  {!commodity.d_perc_change.startsWith("-") && "+"}
-                  {commodity.d_perc_change}
+                  {!commodity.d_perc_change.startsWith("-") ? (
+                    <i class="fi fi-rr-arrow-small-up"></i>
+                  ) : (
+                    <i class="fi fi-rr-arrow-small-down"></i>
+                  )}
+                  {!commodity.d_perc_change.startsWith("-")
+                    ? commodity.d_perc_change
+                    : commodity.d_perc_change.split("-")[1]}
                 </p>
               </li>
             ))}
@@ -146,14 +152,20 @@ const CommodityTradePrices = () => {
                 <p className="whitespace-nowrap uppercase">{commodity.name}</p>
                 <p>${Number(commodity.price).toLocaleString()}</p>
                 <p
-                  className={
+                  className={`${
                     !commodity.d_perc_change.startsWith("-")
                       ? "text-primary"
                       : "text-red-500"
-                  }
+                  } flex items-center`}
                 >
-                  {!commodity.d_perc_change.startsWith("-") && "+"}
-                  {commodity.d_perc_change}
+                  {!commodity.d_perc_change.startsWith("-") ? (
+                    <i class="fi fi-rr-arrow-small-up"></i>
+                  ) : (
+                    <i class="fi fi-rr-arrow-small-down"></i>
+                  )}
+                  {!commodity.d_perc_change.startsWith("-")
+                    ? commodity.d_perc_change
+                    : commodity.d_perc_change.split("-")[1]}
                 </p>
               </li>
             ))}
