@@ -32,7 +32,6 @@ const GalleryModal = ({
         images.results[currentIndex].author.personal_info.profile_img;
       full_name = `${images.results[currentIndex].author.personal_info.first_name} ${images.results[currentIndex].author.personal_info.last_name}`;
     } catch (error) {
-      console.log(error);
       src = "";
       desc = "";
       profile_image_src = "";
@@ -83,7 +82,6 @@ const GalleryModal = ({
       document.getElementById(id).close();
       fetchData(dataToSend);
     } catch (error) {
-      console.log(error);
       e.target.disabled = false;
       setDeleting(false);
       toast.error("Something went wrong somewhere", {
@@ -105,9 +103,7 @@ const GalleryModal = ({
     return () => {
       try {
         document.getElementById(id).removeEventListener("keydown", handler);
-      } catch (error) {
-        console.log(error);
-      }
+      } catch (error) {}
     };
   });
   return (

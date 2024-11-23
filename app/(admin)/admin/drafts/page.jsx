@@ -52,7 +52,7 @@ const page = () => {
         });
       })
       .catch((err) => {
-        console.log(err);
+        formatedData = null;
       });
     setBlogs(formatedData);
   };

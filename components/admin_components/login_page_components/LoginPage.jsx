@@ -47,7 +47,6 @@ const LoginPage = () => {
       });
 
       if (response.error) {
-        console.log(response);
         if (response.status == 401) {
           toast.dismiss(loadingToast);
           return toast.error("Invalid credentials");
@@ -61,7 +60,6 @@ const LoginPage = () => {
       toast.success("Login Successfull");
       route.push("/admin");
     } catch (error) {
-      console.log("Error: ", error);
       toast.dismiss(loadingToast);
       toast.error("something went ", { id: "response-success-error" });
     } finally {

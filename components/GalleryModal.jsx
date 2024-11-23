@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect } from "react";
 const GalleryModal = ({ id, images, currentIndex, setCurrentIndex }) => {
   const curImageData = () => {
@@ -13,7 +14,6 @@ const GalleryModal = ({ id, images, currentIndex, setCurrentIndex }) => {
       profile_image_src = images[currentIndex].author.personal_info.profile_img;
       full_name = `${images[currentIndex].author.personal_info.first_name} ${images[currentIndex].author.personal_info.last_name}`;
     } catch (error) {
-      console.log(error);
       src = "";
       desc = "";
       profile_image_src = "";
@@ -51,9 +51,7 @@ const GalleryModal = ({ id, images, currentIndex, setCurrentIndex }) => {
     return () => {
       try {
         document.getElementById(id).removeEventListener("keydown", handler);
-      } catch (error) {
-        console.log(error);
-      }
+      } catch (error) {}
     };
   });
   return (
@@ -64,9 +62,13 @@ const GalleryModal = ({ id, images, currentIndex, setCurrentIndex }) => {
       {images && currentIndex != null && (
         <div className="flex flex-col h-full w-full  bg-transparent text-white">
           <div className="absolute top-0 left-0 flex w-full h-full">
-            <img
+            <Image
               className="max-w-full max-h-full flex-shrink object-contain mx-auto "
               src={curImageData().src}
+              alt={curImageData().desc}
+              width={0}
+              height={0}
+              sizes="100vw"
             />
           </div>
 
@@ -104,9 +106,11 @@ const GalleryModal = ({ id, images, currentIndex, setCurrentIndex }) => {
 
             <div className="flex w-full absolute bottom-0 left-0 items-center justify-between px-[4vw] py-7 bg-gradient-to-t from-[#00000070] to-transparent">
               <div className="flex items-center gap-2">
-                <img
+                <Image
                   src={curImageData().profile_image_src}
-                  alt=""
+                  alt={curImageData().full_name}
+                  width={28}
+                  height={28}
                   className="w-7 h-7 rounded-full bg-gray-50"
                 />
                 <p>

@@ -20,7 +20,6 @@ const Tags = ({ tag, tagIndex }) => {
       let currentTag = e.target.innerText.toLowerCase();
       tags[tagIndex] = currentTag;
       setBlog({ ...blog, tags });
-      console.log(tags);
       e.target.setAttribute("contentEditable", false);
       e.target.innerText = currentTag;
     }

@@ -3,7 +3,7 @@ import ScrollToTop from "@components/ScrollToTop";
 import Footer from "@components/Footer";
 import NewsLetterPopUp from "@components/NewsLetterPopUp";
 import { Toaster } from "react-hot-toast";
-// import CommodityTradePrices from "@components/CommodityTradePrices";
+import CommodityTradePrices from "@components/CommodityTradePrices";
 
 const layout = ({ children }) => {
   return (
@@ -14,7 +14,7 @@ const layout = ({ children }) => {
       <ScrollToTop />
       <div>{children}</div>
       <Footer />
-      {/* <CommodityTradePrices /> */}
+      <CommodityTradePrices />
     </section>
   );
 };

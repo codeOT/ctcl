@@ -92,9 +92,12 @@ const AddEmployee = ({ employeesPage, setEmployeesPage }) => {
       toast.success(res.data.message, { id: "image-upload-successfull" });
       setEmployeesPage(["view"]);
     } catch (error) {
-      console.log(error);
       toast.dismiss(loadingToast);
-      toast.error(error.response.data.message);
+      if (error?.response?.data?.message) {
+        return toast.error(error.response.data.message);
+      }
+
+      toast.error("Something went wrong somewhere");
     } finally {
       submitBttnRef.current.disabled = false;
     }
@@ -115,10 +118,12 @@ const AddEmployee = ({ employeesPage, setEmployeesPage }) => {
       toast.success(res.data.message, { id: "image-upload-successfull" });
       setEmployeesPage(["view"]);
     } catch (err) {
-      console.log(err);
       e.target.disabled = false;
       setDeleting(false);
-      toast.error(err.response.data.message);
+      if (err?.response?.data?.message) {
+        return toast.error(err.response.data.message);
+      }
+      toast.error("Something went wrong somewhere");
     }
   };
   return employeesPage == "add" ? (

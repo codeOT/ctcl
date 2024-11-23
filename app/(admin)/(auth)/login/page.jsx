@@ -6,8 +6,6 @@ import { redirect } from "next/navigation";
 const page = async () => {
   const session = await getServerSession(authOptions);
 
-  console.log("sesss", session, "____________________");
-
   if (session) {
     redirect("/admin");
   }

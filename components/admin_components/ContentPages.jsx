@@ -4,25 +4,17 @@ const ContentPages = ({ state, fetchData, author_id, query, max }) => {
   const bttnStyle = "";
   const pages = [];
 
-  console.log(pages);
-
   if (state != null && state.totalDocs > state.results.length) {
-    console.log(state.page);
-
     useEffect(() => {
       try {
         if (state.page == 1) {
-          console.log("prev button should be disabled");
           document.getElementById("pagination-prev-button").disabled = true;
         }
 
         if (state.page == pages.slice(-1)[0]) {
-          console.log("next button should be disabled");
           document.getElementById("pagination-next-button").disabled = true;
         }
-      } catch (error) {
-        console.log(error);
-      }
+      } catch (error) {}
     }, []);
 
     for (let i = 0; i < state.totalDocs / max; i++) {

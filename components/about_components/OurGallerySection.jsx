@@ -34,8 +34,6 @@ const Gallery_pics = () => {
 
       setImages(res.data.data);
     } catch (error) {
-      console.log(error);
-
       toast.error("Error connecting to server");
       setImages([]);
     }

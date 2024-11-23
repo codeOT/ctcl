@@ -50,11 +50,15 @@ const AddUserDialog = ({ id, fetchfunc, query, acct_type }) => {
       fetchfunc({ query, acct_type });
       document.getElementById(id).close();
     } catch (error) {
-      console.log(error);
       setAddUserLoading(false);
       submitBttnRef.current.disabled = false;
       document.getElementById(id).close();
-      toast.error(error.response.data.message, { id: "add-user-error" });
+      if (error?.response?.data?.message) {
+        return toast.error(error.response.data.message, {
+          id: "add-user-error",
+        });
+      }
+      toast.error("Something went wrong somewhere", { id: "add-user-error" });
     }
   };
 

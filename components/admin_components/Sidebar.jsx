@@ -5,13 +5,10 @@ import { useContext } from "react";
 import { AdminAppContext } from "@context/AdminAppContext";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import axios from "axios";
-import { useRouter } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 
 const Sidebar = () => {
   const pathname = usePathname();
-  const router = useRouter();
   const { data: session } = useSession();
   const { sidebarIsOpen, setSidebarIsOpen, setPageTitle } =
     useContext(AdminAppContext);
@@ -76,16 +73,6 @@ const Sidebar = () => {
       return pathname === "/admin";
     }
     return pathname.startsWith(path);
-  };
-
-  const logout = async (e) => {
-    e.preventDefault();
-    try {
-      await axios.get("/api/auth/logout");
-      router.push("/admin/login");
-    } catch (error) {
-      console.log(error);
-    }
   };
 
   return (

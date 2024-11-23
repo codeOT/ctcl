@@ -79,9 +79,11 @@ const UploadImagePage = ({ setState }) => {
       setDesc("");
       setImage(null);
     } catch (error) {
-      console.log(error);
       toast.dismiss(loadingToast);
-      toast.error(error.response.data.message);
+      if (error?.response?.data?.message) {
+        return toast.error(error.response.data.message);
+      }
+      toast.error("Something went wrong somewhere");
     }
   };
 

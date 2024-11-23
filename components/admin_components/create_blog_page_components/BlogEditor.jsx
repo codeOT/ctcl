@@ -93,7 +93,6 @@ const BlogEditor = ({ blog_id }) => {
 
         try {
           const res = await axios.post("/api/blogs/create", formData);
-          console.log(res);
           toast.dismiss(loadingToast);
           toast.success(res.data.message, {
             id: "blog-published-successfully-toast",
@@ -102,9 +101,11 @@ const BlogEditor = ({ blog_id }) => {
             route.push("/admin/drafts");
           }, 750);
         } catch (error) {
-          console.log(error);
           toast.dismiss(loadingToast);
-          toast.error(error.response.data.message);
+          if (error?.response?.data?.message) {
+            return toast.error(error.response.data.message);
+          }
+          toast.error("Something went wrong somewhere");
         } finally {
           e.target.disabled = false;
         }
@@ -135,7 +136,7 @@ const BlogEditor = ({ blog_id }) => {
           }
         })
         .catch((err) => {
-          console.log(err);
+          toast.error("Something went wrong");
         });
     }
   };

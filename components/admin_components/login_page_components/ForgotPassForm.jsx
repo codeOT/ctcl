@@ -49,7 +49,6 @@ const ForgotPassForm = ({ setPageState }) => {
         submitBttn.current.disabled = false;
       }
     } catch (error) {
-      console.log(error);
       toast.dismiss(loadingToast);
 
       toast.error("Problem connecting with server", {

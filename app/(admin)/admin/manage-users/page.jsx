@@ -36,8 +36,10 @@ const ManageUsers = () => {
         setUsers(res.data.data);
       })
       .catch((err) => {
-        console.log(err);
-        console.log(err.res.data.message);
+        if (err?.response?.data?.message) {
+          return toast.error(err.response.data.message);
+        }
+        toast.error("Something went wrong somewhere");
       });
   };
 
@@ -54,7 +56,6 @@ const ManageUsers = () => {
   };
 
   const filterSearch = (e) => {
-    console.log(e.target.value);
     setAcct_type(e.target.value);
     fetchUsers({ query, acct_type: e.target.value });
   };
@@ -120,9 +121,7 @@ const ManageUsers = () => {
         if (!curDialog.contains(e.target)) {
           curDialog.close();
         }
-      } catch (error) {
-        console.log(error);
-      }
+      } catch (error) {}
     };
 
     document.addEventListener("mousedown", handler);
@@ -130,9 +129,7 @@ const ManageUsers = () => {
     return () => {
       try {
         document.removeEventListener("mousedown", handler);
-      } catch (error) {
-        console.log(error);
-      }
+      } catch (error) {}
     };
   });
 

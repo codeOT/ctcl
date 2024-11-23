@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 import { url } from "../../assets/assets";
+import toast from "react-hot-toast";
 const GalleryModal = ({ id, images, currentIndex, setCurrentIndex }) => {
   const curImageData = () => {
     let src;
@@ -13,7 +14,6 @@ const GalleryModal = ({ id, images, currentIndex, setCurrentIndex }) => {
       profile_image_src = `${url}/profile-images/${images.results[currentIndex].author.personal_info.profile_img}uploads/${images.results[currentIndex].author.personal_info.profile_img}`;
       full_name = `${images.results[currentIndex].author.personal_info.first_name} ${images.results[currentIndex].author.personal_info.last_name}`;
     } catch (error) {
-      console.log(error);
       src = "";
       desc = "";
       profile_image_src = "";
@@ -52,9 +52,7 @@ const GalleryModal = ({ id, images, currentIndex, setCurrentIndex }) => {
     return () => {
       try {
         document.getElementById(id).removeEventListener("keydown", handler);
-      } catch (error) {
-        console.log(error);
-      }
+      } catch (error) {}
     };
   });
   return (

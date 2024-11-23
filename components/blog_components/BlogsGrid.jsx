@@ -7,6 +7,7 @@ import BlogCardSkeleton from "../skeletons/BlogCardSkeleton";
 import Pagination from "@components/admin_components/Pagination";
 import { assets } from "@assets/assets";
 import Image from "next/image";
+import toast from "react-hot-toast";
 
 const BlogsGrid = () => {
   const max = 9;
@@ -49,7 +50,8 @@ const BlogsGrid = () => {
         });
       })
       .catch((err) => {
-        console.log(err);
+        toast.error("Something went wrong");
+        formatedData = null;
       });
     setBlogs(formatedData);
   };

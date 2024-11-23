@@ -3,6 +3,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import FullImgBlogCard from "./FullImgBlogCard";
 import LatestBlogSkeleton from "@components/skeletons/LatestBlogSkeleton";
+import toast from "react-hot-toast";
 
 const LatestBlog = () => {
   const [blogs, setBlogs] = useState(null);
@@ -18,7 +19,8 @@ const LatestBlog = () => {
         setBlogs(data.data);
       })
       .catch((err) => {
-        console.log(err);
+        toast.error("Something went wrong");
+        setBlogs(null);
       });
   };
 

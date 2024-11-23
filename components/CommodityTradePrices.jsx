@@ -1,8 +1,11 @@
 "use client";
+import { getCommoditiesApi } from "@app/actions";
+import axios from "axios";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const CommodityTradePrices = () => {
+  const [data, setData] = useState(null);
   const commodities = [
     {
       name: "Cocoa (CCO)",
@@ -61,6 +64,12 @@ const CommodityTradePrices = () => {
   } cursor-pointer`;
 
   const pathname = usePathname();
+
+  const fetchData = async () => {
+    const data = await getCommoditiesApi();
+    setData(data);
+  };
+
   const shadowTrigger = () => {
     const scrolledTo = window.scrollY + window.innerHeight;
     const threshold = 100;
@@ -77,59 +86,81 @@ const CommodityTradePrices = () => {
     }
   };
 
-  window.addEventListener("scroll", () => shadowTrigger());
+  if (typeof window !== "undefined") {
+    window.addEventListener("scroll", () => shadowTrigger());
+  }
   useEffect(() => {
     if (pathname == "/") {
       return setHome(true);
     }
     setHome(false);
   });
+
+  useEffect(() => {
+    fetchData();
+  }, []);
   return (
-    <div
-      className={`${
-        bottom ? "bg-[#4f8c66]" : "bg-transparent"
-      } w-full fixed bottom-0 z-40 px-[3vw] pb-4`}
-    >
+    data && (
       <div
-        id="commodities"
         className={`${
-          navbarShadow || !home ? "bg-gray-50 shadow-sm" : "bg-transparent"
-        } w-full  flex  overflow-hidden items-center  text-xs commodities rounded-md `}
+          bottom ? "bg-[#4f8c66]" : "bg-transparent"
+        } w-full fixed bottom-0 z-40 px-[3vw] pb-4`}
       >
-        <div className="  bg-gray-800 py-3 px-4 flex justify-center items-center z-[2] whitespace-nowrap">
-          <p className="text-white">Market Price</p>
-        </div>
-        <ul
-          id="commodity-carousel"
-          className="flex items-center flex-nowrap gap-[1rem] py-3 whitespace-nowrap commodity-carousel"
+        <div
+          id="commodities"
+          className={`${
+            navbarShadow || !home ? "bg-gray-50 shadow-sm" : "bg-transparent"
+          } w-full  flex  overflow-hidden items-center  text-xs commodities rounded-md `}
         >
-          {commodities.map((commodity, index) => (
-            <li
-              key={index}
-              className={`flex items-center gap-3 ${linkStyles} cursor-text`}
-            >
-              <p className="whitespace-nowrap">{commodity.name}</p>
-              <p className="">{commodity.price}</p>
-              <p className={commodity.inc ? "text-primary" : "text-red-500"}>
-                {commodity.percentageInc}
-              </p>
-            </li>
-          ))}
-          {commodities.map((commodity, index) => (
-            <li
-              key={index}
-              className={`flex items-center gap-3 ${linkStyles} cursor-text`}
-            >
-              <p className="whitespace-nowrap">{commodity.name}</p>
-              <p>{commodity.price}</p>
-              <p className={commodity.inc ? "text-primary" : "text-red-500"}>
-                {commodity.percentageInc}
-              </p>
-            </li>
-          ))}
-        </ul>
+          <div className="  bg-gray-800 py-3 px-4 flex justify-center items-center z-[2] whitespace-nowrap">
+            <p className="text-white">Market Price</p>
+          </div>
+          <ul
+            id="commodity-carousel"
+            className="flex items-center flex-nowrap gap-[1rem] py-3 whitespace-nowrap commodity-carousel"
+          >
+            {data.map((commodity, index) => (
+              <li
+                key={index}
+                className={`flex items-center gap-2 ${linkStyles} cursor-text`}
+              >
+                <p className="whitespace-nowrap uppercase">{commodity.name}</p>
+                <p className="">${commodity.price}</p>
+                <p
+                  className={
+                    !commodity.d_perc_change.startsWith("-")
+                      ? "text-primary"
+                      : "text-red-500"
+                  }
+                >
+                  {!commodity.d_perc_change.startsWith("-") && "+"}
+                  {commodity.d_perc_change}
+                </p>
+              </li>
+            ))}
+            {data.map((commodity, index) => (
+              <li
+                key={index}
+                className={`flex items-center gap-2 ${linkStyles} cursor-text`}
+              >
+                <p className="whitespace-nowrap uppercase">{commodity.name}</p>
+                <p>${Number(commodity.price).toLocaleString()}</p>
+                <p
+                  className={
+                    !commodity.d_perc_change.startsWith("-")
+                      ? "text-primary"
+                      : "text-red-500"
+                  }
+                >
+                  {!commodity.d_perc_change.startsWith("-") && "+"}
+                  {commodity.d_perc_change}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
+    )
   );
 };
 export default CommodityTradePrices;
