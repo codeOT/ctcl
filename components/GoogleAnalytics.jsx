@@ -1,18 +1,18 @@
 "use client";
 
 import { pageview } from "@lib/helpers/gtagHelper";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect } from "react";
 
 const GoogleAnalytics = ({ GA_MEASUREMENT_ID }) => {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  // const searchParams = useSearchParams();
 
   useEffect(() => {
     const url = pathname + searchParams.toString();
     pageview(GA_MEASUREMENT_ID, url);
-  }, [pathname, searchParams, GA_MEASUREMENT_ID]);
+  }, [pathname, GA_MEASUREMENT_ID]);
   return (
     <>
       <Script
