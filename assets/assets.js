@@ -23,6 +23,9 @@ import sucden_icon from "./sucden_icon.png";
 import twitter_icon from "./twitter_icon.png";
 import linkedin_icon from "./linkedin_icon.png";
 import instagram_icon from "./instagram_icon.png";
+import phone_icon from "./phone_icon.png";
+import mail_icon from "./mail_icon.png";
+import location_icon from "./location_icon.png";
 
 import blog_not_found_illustration from "./blog_not_found_illustration.png";
 import quality_illustration from "./quality_illustration.png";
@@ -67,14 +70,17 @@ export const assets = {
   hero_img_3,
   instagram_icon,
   linkedin_icon,
+  location_icon,
   login_banner,
   logistics_icon,
   logo_black,
   logo_white,
+  mail_icon,
   maize_bg_illustration,
   mission_icon,
   olam_agri_icon,
   page404_image,
+  phone_icon,
   product1,
   product2,
   product3,

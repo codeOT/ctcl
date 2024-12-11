@@ -20,11 +20,13 @@ const Navbar = () => {
 
   useEffect(() => {
     if (
-      pathname == "/services" ||
+      pathname === "/services" ||
       pathname.startsWith("/blogs") ||
-      pathname == "/about-us/team" ||
-      pathname == "/contact-us" ||
-      pathname == "/about-us/gallery"
+      pathname === "/about-us/team" ||
+      pathname === "/contact-us" ||
+      pathname === "/about-us/gallery" ||
+      pathname === "/privacy-policy" ||
+      pathname === "/cookie-policy"
     ) {
       return setServicePage(true);
     }

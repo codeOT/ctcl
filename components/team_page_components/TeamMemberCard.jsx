@@ -1,6 +1,19 @@
+"use client";
+
+import { ClientAppContext } from "@context/ClientAppContext";
+import { useContext } from "react";
+
 const TeamMemberCard = ({ img, name, job_title, desc }) => {
+  const { setEmpModal } = useContext(ClientAppContext);
+
   return (
-    <div className=" border rounded-md w-full h-full bg-white">
+    <div
+      onClick={() => {
+        document.getElementById("employee-detail-modal").showModal();
+        setEmpModal({ name, img_url: img, role: job_title, desc });
+      }}
+      className=" border rounded-md w-full h-full bg-white cursor-pointer"
+    >
       <div>
         <img
           className="aspect-[5/4] w-[100%] rounded-t-md object-cover object-top"

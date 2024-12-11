@@ -1,12 +1,13 @@
 "use client";
-// import { setCookie } from "../utils";
-import { setCookie, getCookie } from "@utils";
+import { setCookie, getCookie, encodeCookie } from "@utils";
 import axios from "axios";
 import { useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { emailRegex } from "@utils";
 
 const NewsLetterPopUp = () => {
+  const newsLetterCookie = "__client_nlres";
+
   const submit = async (e) => {
     e.preventDefault();
     e.target.disabled = true;
@@ -25,6 +26,7 @@ const NewsLetterPopUp = () => {
     const loadingToast = toast.loading("Subscribing...", {
       id: "subscribing-to-news-letter-process",
     });
+
     try {
       const response = await axios.post("/api/subscribe", { email });
       toast.dismiss(loadingToast);
@@ -32,8 +34,10 @@ const NewsLetterPopUp = () => {
         id: "newsletter-subscription-successfull",
       });
 
+      const cookieData = encodeCookie("subsribed");
+
       setTimeout(() => {
-        setCookie("nl", "closed", 1);
+        setCookie(newsLetterCookie, cookieData, 7);
         document.getElementById("newsletter-popup").close();
       }, 500);
     } catch (error) {
@@ -53,14 +57,15 @@ const NewsLetterPopUp = () => {
 
   const close = () => {
     document.getElementById("newsletter-popup").close();
-    setCookie("nl", "closed", 1);
+    const cookieData = encodeCookie("canceled");
+    setCookie(newsLetterCookie, cookieData, 7);
   };
 
   useEffect(() => {
-    const nl = getCookie("nl");
+    const nlRes = getCookie(newsLetterCookie);
 
     const timer = setTimeout(() => {
-      if (!nl) {
+      if (!nlRes) {
         document.getElementById("newsletter-popup").showModal();
       }
     }, 3000);
@@ -71,7 +76,8 @@ const NewsLetterPopUp = () => {
   useEffect(() => {
     let handler = (e) => {
       if (e.keyCode === 27) {
-        setCookie("nl", "closed", 1);
+        const cookieData = encodeCookie("subsribed");
+        setCookie(newsLetterCookie, cookieData, 7);
       }
     };
     document.addEventListener("keydown", handler);

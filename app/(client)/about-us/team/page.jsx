@@ -3,6 +3,7 @@ import Board from "@components/team_page_components/Board";
 import Header from "@components/team_page_components/Header";
 import Image from "next/image";
 import { assets } from "@assets/assets";
+import EmployeeDetailModal from "@components/team_page_components/EmployeeDetailModal";
 
 export const metadata = {
   title: "Team",
@@ -13,6 +14,7 @@ export const metadata = {
 const page = () => {
   return (
     <div className="mt-[50px] flex flex-col gap-[5vw] p-[5vw]">
+      <EmployeeDetailModal />
       <Header />
 
       <div className="relative flex items-center w-full gap-5">

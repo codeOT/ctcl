@@ -22,7 +22,7 @@ export const metadata = {
 
 const RootLayout = ({ children }) => {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <SkeletonTheme baseColor="#f3f4f6" highlightColor="#efefef">
           <Toaster />

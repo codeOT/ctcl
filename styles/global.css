@@ -389,7 +389,7 @@ i {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #f3f4f6;
+  background: #dfdfdf;
   border-radius: 50px;
 }
 
@@ -414,4 +414,40 @@ i {
 .input-box:hover {
   background-color: transparent;
   border-color: #e5e7eb;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 10px;
+  border-color: gray;
+  border: 1px solid;
+}
+
+tbody {
+  display: table-row-group;
+  vertical-align: middle;
+  border-color: inherit;
+  border: 1px solid;
+}
+
+td {
+  display: table-cell;
+  vertical-align: middle;
+  border: 1px solid;
+  padding: 10px;
+}
+
+th {
+  display: table-cell;
+  vertical-align: inherit;
+  font-weight: bold;
+  border: 1px solid;
+  padding: 10px;
+}
+
+tr {
+  display: table-row;
+  vertical-align: inherit;
+  border-color: inherit;
+  border: 1px solid;
 }

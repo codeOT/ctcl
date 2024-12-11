@@ -63,7 +63,7 @@ const Footer = () => {
         home && "bg-gray-50"
       } flex flex-col items-center w-full font-light`}
     >
-      <footer className="flex flex-col bg-[#4f8c66] px-[10vw] phone:px-[7vw] pb-20 pt-14 text-white gap-10 w-full items-center z-0 text-sm">
+      <footer className="flex flex-col bg-[#4f8c66] px-[10vw] phone:px-[7vw] pb-10 pt-14 text-white gap-10 w-full items-center z-0 text-sm">
         <div className="w-[60%] tab-s:w-[80%] phone:w-full text-center phone:text-left">
           <h2 className="text-3xl tab-s:text-2xl font-medium ">
             Subscribe to our newsletter
@@ -126,7 +126,8 @@ const Footer = () => {
             <ul className="flex flex-col gap-2">
               <Link
                 href="https://www.instagram.com/cardinaltorch?igsh=a2VhYzg4anpwd2Vo"
-                target="blank"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="cursor-pointer hover:underline flex items-center gap-2"
               >
                 <Image
@@ -139,7 +140,8 @@ const Footer = () => {
 
               <Link
                 href="https://x.com/cardinaltorch_?s=21&t=Y3OtPTNTjfprSu9U1vM83A"
-                target="blank"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="cursor-pointer hover:underline flex items-center gap-2"
               >
                 <Image
@@ -149,10 +151,10 @@ const Footer = () => {
                 />
                 <p>Twitter</p>
               </Link>
-
               <Link
                 href="https://linkedin.com/in/cardinal-torch-company-limited-2bb358249"
-                target="blank"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="cursor-pointer hover:underline flex items-center gap-2"
               >
                 <Image
@@ -187,7 +189,12 @@ const Footer = () => {
           >
             <h2 className="text-white font-extralight">GET IN TOUCH</h2>
             <ul className="flex flex-col gap-2">
-              <li className=" ">+234-904-031-9206</li>
+              <Link
+                href="tel:+2349040244446"
+                className="hover:underline cursor-pointer"
+              >
+                +234-904-024-4446
+              </Link>
               <li className=" ">
                 19b, Sinari Daranijo, Victoria Island, Lagos, Nigeria.
               </li>
@@ -195,9 +202,21 @@ const Footer = () => {
           </div>
         </div>
         <hr className=" w-full opacity-30" />
-        <p id="footer-copyright" className="tab-m:text-center">
-          Copyright 2024 © Cardinaltorch.com - All Right Reserved.
-        </p>
+        <div className="flex justify-between items-center w-full text-gray-100 text-xs phone:flex-col-reverse phone:gap-5 mb-2">
+          <p id="footer-copyright" className="tab-m:text-center">
+            &copy; {new Date().getFullYear()} Cardinal Torch Company Limited -
+            All Right Reserved.
+          </p>
+
+          <div className="flex items-center gap-5 ">
+            <Link href="/privacy-policy" className="hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/cookie-policy" className="hover:text-white">
+              Cookie Policy
+            </Link>
+          </div>
+        </div>
       </footer>
     </div>
   );

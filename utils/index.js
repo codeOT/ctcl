@@ -1,3 +1,5 @@
+import crypto from "crypto";
+
 export let blogImages = [];
 
 export const emailRegex =
@@ -16,4 +18,18 @@ export const getCookie = (name) => {
     .find((row) => row.startsWith(`${name}=`));
 
   return cookies ? cookies.split("=")[1] : null;
+};
+
+export const encodeCookie = (val) => {
+  return (
+    crypto.randomBytes(64).toString("hex") +
+    "%" +
+    val +
+    "%" +
+    crypto.randomBytes(64).toString("hex")
+  );
+};
+
+export const decodeCookie = (val) => {
+  return val.split("%")[1];
 };
