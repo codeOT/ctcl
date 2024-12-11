@@ -10,7 +10,7 @@ const GoogleAnalytics = ({ GA_MEASUREMENT_ID }) => {
   // const searchParams = useSearchParams();
 
   useEffect(() => {
-    const url = pathname + searchParams.toString();
+    const url = pathname;
     pageview(GA_MEASUREMENT_ID, url);
   }, [pathname, GA_MEASUREMENT_ID]);
   return (
