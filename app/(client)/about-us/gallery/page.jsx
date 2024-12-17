@@ -10,6 +10,9 @@ export const metadata = {
     type: "website",
   },
   url: "https://cardinaltorch.com/about-us/gallery",
+  alternates: {
+    canonical: "/about-us/gallery",
+  },
   type: "website",
 };
 

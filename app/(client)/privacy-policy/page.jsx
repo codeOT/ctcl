@@ -16,6 +16,19 @@ import WhatLegalBases from "@components/privacy_policy_components/WhatLegalBases
 import WhenAndWhoWeShare from "@components/privacy_policy_components/WhenAndWhoWeShare";
 import YourPrivacyRights from "@components/privacy_policy_components/YourPrivacyRights";
 
+export const metadata = {
+  title: "Privacy Policy",
+  openGraph: {
+    url: "https://cardinaltorch.com/privacy-policy",
+    type: "website",
+  },
+  url: "https://cardinaltorch.com/privacy-policy",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
+  type: "website",
+};
+
 const page = () => {
   return (
     <section className="my-[40px] flex flex-col gap-7 max-w-[1024px] p-5 mx-auto blog-content">

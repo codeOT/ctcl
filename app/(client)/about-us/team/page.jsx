@@ -14,6 +14,9 @@ export const metadata = {
     type: "website",
   },
   url: "https://cardinaltorch.com/about-us/team",
+  alternates: {
+    canonical: "/about-us/team",
+  },
   type: "website",
 };
 

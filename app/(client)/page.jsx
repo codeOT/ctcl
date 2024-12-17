@@ -26,16 +26,19 @@ const page = () => {
         <div className="slide-wrapper flex w-full flex-shrink-0">
           <Image
             src={assets.hero_img_1}
+            alt=""
             priority
             className="min-w-full   h-screen object-cover overflow-hidden  object-center select-none "
           />
           <Image
             src={assets.hero_img_2}
+            alt=""
             priority
             className="min-w-full   h-screen object-cover overflow-hidden  object-center select-none "
           />
           <Image
             src={assets.hero_img_3}
+            alt=""
             priority
             className="min-w-full   h-screen object-cover overflow-hidden  object-center select-none "
           />

@@ -14,6 +14,9 @@ import { assets } from "@assets/assets";
 
 export const metadata = {
   title: "About",
+  alternates: {
+    canonical: "/about-us",
+  },
   description:
     "Cardinal Torch is a leading player in the field of commodity trade such as agricultural products; and, in the innovation of efficient, sustainable energy.",
   openGraph: {
@@ -31,6 +34,7 @@ const page = () => {
       <div className="relative w-full flex flex-col gap-[5vw] bg-gray-50 px-[10vw] py-[5vw]">
         <Image
           src={assets.maize_bg_illustration}
+          alt=""
           priority={true}
           className=" absolute w-64 h-44 -left-20 top-40 opacity-40 select-none"
         />

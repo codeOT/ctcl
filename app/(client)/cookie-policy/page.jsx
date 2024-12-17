@@ -1,5 +1,17 @@
 import Link from "next/link";
 
+export const metadata = {
+  title: "Cookie Policy",
+  openGraph: {
+    url: "https://cardinaltorch.com/cookie-policy",
+    type: "website",
+  },
+  url: "https://cardinaltorch.com/cookie-policy",
+  alternates: {
+    canonical: "/cookie-policy",
+  },
+  type: "website",
+};
 const page = () => {
   return (
     <section className="my-[40px] flex flex-col gap-5 max-w-[1024px] p-5 mx-auto blog-content body-text !font-normal">
@@ -16,10 +28,10 @@ const page = () => {
         cookies and similar technologies to recognize you when you visit our
         website at{" "}
         <Link
-          href="http://www.cardinaltorch.com"
+          href="https://www.cardinaltorch.com"
           className="!no-underline visited:!text-[#0077ff]"
         >
-          http://www.cardinaltorch.com
+          https://www.cardinaltorch.com
         </Link>{" "}
         (<strong>"Website"</strong>). It explains what these technologies are
         and why we use them, as well as your rights to control our use of them.
@@ -161,7 +173,7 @@ const page = () => {
       <ul>
         <li>
           <Link
-            href="http://www.aboutads.info/choices/"
+            href="https://www.aboutads.info/choices/"
             target="_blank"
             rel="noopener noreferrer"
             className="!no-underline visited:!text-[#0077ff]"
@@ -181,7 +193,7 @@ const page = () => {
         </li>
         <li>
           <Link
-            href="http://www.youronlinechoices.com/"
+            href="https://www.youronlinechoices.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="!no-underline visited:!text-[#0077ff]"
@@ -223,7 +235,7 @@ const page = () => {
         the settings of your Flash player to block Flash Cookies storage using
         the tools contained in the{" "}
         <Link
-          href="http://www.macromedia.com/support/documentation/en/flashplayer/help/settings_manager07.html"
+          href="https://www.macromedia.com/support/documentation/en/flashplayer/help/settings_manager07.html"
           target="_blank"
           rel="noopener noreferrer"
           className="!no-underline visited:!text-[#0077ff]"
@@ -232,7 +244,7 @@ const page = () => {
         </Link>
         . You can also control Flash Cookies by going to the{" "}
         <Link
-          href="http://www.macromedia.com/support/documentation/en/flashplayer/help/settings_manager03.html"
+          href="https://www.macromedia.com/support/documentation/en/flashplayer/help/settings_manager03.html"
           target="_blank"
           rel="noopener noreferrer"
           className="!no-underline visited:!text-[#0077ff]"

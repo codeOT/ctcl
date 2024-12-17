@@ -7,6 +7,7 @@ const NotFound = () => {
       <div className="w-[75%] tab:w-[90%] flex gap-20 tab-s:flex-col tab-s:gap-10 items-center justify-center">
         <Image
           src={assets.blog_not_found_illustration}
+          alt=""
           className="w-[420px] h-auto select-none"
         />
         <div className="flex flex-col items-center text-center">

@@ -11,6 +11,9 @@ export const metadata = {
     type: "website",
   },
   url: "https://cardinaltorch.com/services",
+  alternates: {
+    canonical: "/services",
+  },
   type: "website",
 };
 

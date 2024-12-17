@@ -49,7 +49,7 @@ const VisionMission = () => {
             <div className="rounded-full min-w-[100px] min-h-[100px] h-[100px] w-[100px] tab-m:min-h-[70px] tab-m:min-w-[70px] tab-m:h-[70px] tab-m:w-[70px] bg-white flex shadow-[0_20px_40px_0_rgba(0,0,0,.1)] items-center justify-center">
               <Image
                 src={attribute.icon}
-                alt=""
+                alt={attribute.title}
                 className="w-[55px] tab-m:w-[40px]"
               />
             </div>

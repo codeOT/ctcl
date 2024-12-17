@@ -2,7 +2,6 @@ import { getStaticBlogs } from "@app/actions";
 import BlogContent from "@components/blog_components/BlogContent";
 import SimilarBlogs from "@components/blog_components/SimilarBlogs";
 import axios from "axios";
-import { url } from "inspector";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -53,6 +52,9 @@ export async function generateMetadata({ params }, parent) {
       ],
       locale: "en_US",
       type: "article",
+    },
+    alternates: {
+      canonical: `blogs/${blog_id}`,
     },
   };
 }

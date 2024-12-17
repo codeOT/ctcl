@@ -32,7 +32,7 @@ const Product = () => {
     },
   ];
   return (
-    <div className="relative flex gap-3 phone:flex-col shrink-0 overflow-x-scroll pb-4">
+    <div className=" flex gap-3 phone:flex-col shrink-0 overflow-x-scroll pb-4">
       {products.map((product, index) => (
         <motion.div
           whileInView={{ opacity: 1, x: 0 }}
@@ -53,12 +53,6 @@ const Product = () => {
           </div>
         </motion.div>
       ))}
-      <img
-        src="/sesemum.png"
-        className="absolute w-64 h-44 -left-64 -top-32  opacity-40 phone:w-36 phone:h-28"
-        alt=""
-        srcset=""
-      />
     </div>
   );
 };

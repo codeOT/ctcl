@@ -19,11 +19,11 @@ const Heading = () => {
           <li>
             Visit our website at{" "}
             <a
-              href="http://www.cardinaltorch.com"
+              href="https://www.cardinaltorch.com"
               target="blank"
               className="!no-underline visited:!text-[#0077ff]"
             >
-              http://www.cardinaltorch.com
+              https://www.cardinaltorch.com
             </a>{" "}
             , or any website of ours that links to this Privacy Notice
           </li>
