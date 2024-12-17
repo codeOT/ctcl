@@ -35,13 +35,13 @@ const FullImgBlogCard = ({
             {tags[0]}
           </p>
           <Link href={`/blogs/${blog_id}`}>
-            <h2
+            <h1
               className={`text-${h2} capitalize font-medium line-clamp-3 mt-4`}
             >
               <span className="bg-gradient-to-r from-primary to-primary bg-[length:0px_5px] hover:bg-[length:100%_5px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500">
                 {title}
               </span>
-            </h2>
+            </h1>
           </Link>
           <p className={`text-${p} mt-2 tab-s:hidden`}>{desc}</p>
         </div>

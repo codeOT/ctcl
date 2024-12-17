@@ -17,7 +17,7 @@ const Hero = () => {
           >
             Redefining Africa's Commodity Supply Chain
           </motion.p>
-          <motion.h2
+          <motion.h1
             variants={container(0.5)}
             initial="hidden"
             animate="visible"
@@ -28,7 +28,7 @@ const Hero = () => {
               Commodity Trade
             </span>{" "}
             and Market Solutions.
-          </motion.h2>
+          </motion.h1>
         </div>
         {/* <button className="bg-transparent border rounded-full px-7 py-3">
           Learn More

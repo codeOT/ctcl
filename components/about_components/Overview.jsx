@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const Overview = () => {
   return (
     <div className="mx-auto flex flex-col items-center text-center px-[7vw] tab-s:px-0 gap-14">
-      <p className="small-section-title text-primary">About Us</p>
+      <h2 className="small-section-title text-primary">About Us</h2>
       <motion.p
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}

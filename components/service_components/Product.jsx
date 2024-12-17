@@ -48,7 +48,7 @@ const Product = () => {
             className="w-full aspect-[10/7] object-cover rounded-t-md overflow-hidden"
           />
           <div className="flex flex-col gap-1 p-3">
-            <h3>{product.name}</h3>
+            <h2>{product.name}</h2>
             <p className="body-text">{product.desc}</p>
           </div>
         </motion.div>

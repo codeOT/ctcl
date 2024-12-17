@@ -11,7 +11,7 @@ const Header = () => {
         </Link>
         / Our Team
       </p>
-      <motion.h2
+      <motion.h1
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
         initial={{ opacity: 0, x: 100 }}
@@ -19,7 +19,7 @@ const Header = () => {
         className="text-6xl font-medium mt-2"
       >
         Meet Our Team
-      </motion.h2>
+      </motion.h1>
       <motion.p
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}

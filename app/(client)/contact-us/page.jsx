@@ -4,6 +4,12 @@ export const metadata = {
   title: "Contact Us",
   description:
     "19B, Sinari Daranijo Street, Victoria Island, Lagos, Nigeria. Our hours. 9:00 AM – 5.00 PM Monday – Friday. Contact us. Phone: Email: info@cardinaltorch.com.",
+  openGraph: {
+    url: "https://cardinaltorch.com/contact-us",
+    type: "website",
+  },
+  url: "https://cardinaltorch.com/contact-us",
+  type: "website",
 };
 
 const page = () => {

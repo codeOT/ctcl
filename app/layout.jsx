@@ -8,16 +8,33 @@ import "react-loading-skeleton/dist/skeleton.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
+  metadataBase: new URL("https://cardinaltorch.com"),
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-US": "/en-US",
+      "de-DE": "/de-DE",
+    },
+  },
   title: {
     default: "Cardinal Torch",
     template: "%s - Cardinal Torch",
   },
   description:
     "We Are Redefining Africa's Commodity Supply Chain. We are engaged in the business of commodities trade. Our primary products are Cocoa, Soya, Coffee & Cashew.",
+
+  url: "https://cardinaltorch.com",
+  siteName: "Cardinal Torch",
+  openGraph: {
+    url: "https://cardinaltorch.com",
+    type: "website",
+  },
   twitter: {
     card: "summary_large_image",
   },
   verification: { google: "itqkWIEn5ul4jYd1RVKBGwmndRai0tygvGRmkQ_4OjI" },
+  locale: "en_US",
+  type: "website",
 };
 
 const RootLayout = ({ children }) => {

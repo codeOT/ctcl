@@ -5,7 +5,7 @@ const CompanyProfile = () => {
   return (
     <section className="py-7 bg-gray-50">
       <div className="flex flex-col items-center gap-3 text-center">
-        <h1 className="">Download our Company Profile</h1>
+        <p className="">Download our Company Profile</p>
 
         <motion.button
           whileHover={{ scale: 1.05 }}

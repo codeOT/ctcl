@@ -2,6 +2,7 @@ import { getStaticBlogs } from "@app/actions";
 import BlogContent from "@components/blog_components/BlogContent";
 import SimilarBlogs from "@components/blog_components/SimilarBlogs";
 import axios from "axios";
+import { url } from "inspector";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }, parent) {
     creator: "Jacobs Oluwatoyin",
     publisher: `${blog?.author.personal_info.first_name} ${blog?.author.personal_info.last_name}`,
     openGraph: {
-      siteName: "Cardinal Torch",
+      url: `https://cardinaltorch.com/blogs/${blog_id}`,
       images: [
         {
           url: blog?.banner,

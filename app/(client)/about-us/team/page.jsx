@@ -9,6 +9,12 @@ export const metadata = {
   title: "Team",
   description:
     "David is an astute business professional with over twenty years of successful business experience in various sectors including commodity trading",
+  openGraph: {
+    url: "https://cardinaltorch.com/about-us/team",
+    type: "website",
+  },
+  url: "https://cardinaltorch.com/about-us/team",
+  type: "website",
 };
 
 const page = () => {
@@ -18,7 +24,7 @@ const page = () => {
       <Header />
 
       <div className="relative flex items-center w-full gap-5">
-        <p className="min-w-fit text-lg">Board of Directors</p>
+        <h2 className="min-w-fit text-lg">Board of Directors</h2>
         <hr className="w-full" />
         <Image
           src={assets.sesame_bg_illustration}
@@ -30,7 +36,7 @@ const page = () => {
       </div>
       <Board />
       <div className="flex items-center w-full gap-5">
-        <p className="min-w-fit text-lg">Management Team</p>
+        <h2 className="min-w-fit text-lg">Management Team</h2>
         <hr className="w-full" />
       </div>
       <Management />

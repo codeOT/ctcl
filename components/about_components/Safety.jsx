@@ -13,7 +13,7 @@ const Safety = () => {
         transition={{ duration: 0.5, delay: 0.5 }}
         className="flex flex-col gap-4 w-[90%]"
       >
-        <h1 className="text-2xl text-primary">Health & Safety Measures</h1>
+        <h2 className="text-2xl text-primary">Health & Safety Measures</h2>
         <p className="body-text ">
           We prioritize the safety and well-being of our employees, contractors,
           and suppliers. Our Health and Safety process (HSC) is a comprehensive
@@ -34,7 +34,7 @@ const Safety = () => {
       >
         <Image
           src={assets.health_safety_illustration}
-          alt="Health & Safety Measures Illustration"
+          alt="Health & Safety Measures"
         />
       </motion.div>
     </section>

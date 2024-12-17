@@ -73,7 +73,7 @@ const Header = () => {
           >
             Coming soon
           </motion.p>
-          <motion.h2
+          <motion.h1
             whileInView={{ opacity: 1, x: 0 }}
             initial={{ opacity: 0, x: -100 }}
             viewport={{ once: true }}
@@ -81,7 +81,7 @@ const Header = () => {
             className="section-big-text mt-3 phone:text-center"
           >
             Our Ready-to-Eat Cashew Snacks.
-          </motion.h2>
+          </motion.h1>
         </div>
         <motion.div
           whileInView={{ opacity: 1, x: 0 }}

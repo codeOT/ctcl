@@ -21,7 +21,7 @@ const Quality = () => {
         </motion.div>
       </div>
       <div className="flex flex-col gap-5">
-        <motion.h1
+        <motion.h2
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           initial={{ opacity: 0, x: 100 }}
@@ -29,7 +29,7 @@ const Quality = () => {
           className="text-2xl text-primary"
         >
           Quality Assurance Drive
-        </motion.h1>
+        </motion.h2>
         <motion.p
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}

@@ -15,10 +15,10 @@ const Network = () => {
           className="w-[70%] phone:w-[100%]"
         >
           <div className="pb-3">
-            <h1 className="section-big-text">
+            <h2 className="section-big-text">
               "We have a strong network of partners within and outside the
               continent"
-            </h1>
+            </h2>
           </div>
 
           <p className="body-text">
@@ -38,14 +38,14 @@ const Network = () => {
         >
           <div className=" grid grid-cols-2 phone:grid-cols-1  gap-5 tab:mt-12 ">
             <div className="w-full flex flex-col gap-2">
-              <h1 className="text-1xl text-primary">FARMERS</h1>
+              <h3 className="text-1xl text-primary">FARMERS</h3>
               <p className="body-text">
                 Improved Standard of living for farmers by encouraging better
                 output and adequate compensation.
               </p>
             </div>
             <div className="w-full flex flex-col gap-2">
-              <h2 className="text-1xl text-primary ">LOCAL COMMUNITIES</h2>
+              <h3 className="text-1xl text-primary ">LOCAL COMMUNITIES</h3>
               <p className="body-text">
                 Direct and Indirect employment opportunities created for
                 residents in our communities of operation and corporate social
@@ -53,7 +53,7 @@ const Network = () => {
               </p>
             </div>
             <div className=" w-full flex flex-col gap-2">
-              <h1 className=" text-1xl text-primary ">INVESTORS</h1>
+              <h3 className=" text-1xl text-primary ">INVESTORS</h3>
               <p className="body-text">
                 Profitable returns for stakeholders in our business and beyond
                 that, we have created a business that delivers impact.

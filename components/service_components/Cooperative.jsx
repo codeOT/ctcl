@@ -37,7 +37,7 @@ const Cooperative = () => {
           transition={{ duration: 0.5, delay: 1 }}
           className="w-full"
         >
-          <h1 className="text-primary text-[30px]">Join Our Cooperative</h1>
+          <h2 className="text-primary text-[30px]">Join Our Cooperative</h2>
           <p className="body-text">
             Cardinal Torch Cooperative provides a platform for individual and
             corporate members to collaborate on commodity processing and export

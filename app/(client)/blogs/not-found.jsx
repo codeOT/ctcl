@@ -10,7 +10,7 @@ const NotFound = () => {
           className="w-[420px] h-auto select-none"
         />
         <div className="flex flex-col items-center text-center">
-          <p className="section-big-text">No Blogs Yet 😔</p>
+          <h1 className="section-big-text">No Blogs Yet 😔</h1>
           <p className="text-gray-500 mt-5">
             Thank you for your patience! Our blog is coming soon. Our team is
             currently working hard to curate the best and most relevant content

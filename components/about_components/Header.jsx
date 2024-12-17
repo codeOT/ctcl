@@ -22,7 +22,7 @@ const Header = () => {
           >
             Commodities Supply, Imagined Differently
           </motion.p>
-          <motion.p
+          <motion.h1
             variants={container(0.5)}
             initial="hidden"
             animate="visible"
@@ -30,7 +30,7 @@ const Header = () => {
           >
             We specialize in trading agricultural products and developing
             sustainable energy solutions.
-          </motion.p>
+          </motion.h1>
         </div>
       </div>
     </div>

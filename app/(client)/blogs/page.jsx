@@ -8,6 +8,12 @@ export const revalidate = 30;
 
 export const metadata = {
   title: "Blogs",
+  openGraph: {
+    url: "https://cardinaltorch.com/blogs",
+    type: "website",
+  },
+  url: "https://cardinaltorch.com/blogs",
+  type: "website",
 };
 
 const max = 9;

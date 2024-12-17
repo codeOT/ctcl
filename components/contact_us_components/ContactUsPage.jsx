@@ -80,7 +80,7 @@ const ContactUsPage = () => {
     <section className="mt-[30px] tab-s:mt-[70px] flex flex-col gap-10 p-[5vw]">
       <div id="about-header" className="">
         <section className="w-[50%] tab-s:w-full">
-          <motion.h2
+          <motion.h1
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             initial={{ opacity: 0, x: 100 }}
@@ -88,7 +88,7 @@ const ContactUsPage = () => {
             className="text-5xl font-medium"
           >
             Contact Us
-          </motion.h2>
+          </motion.h1>
           <motion.p
             viewport={{ once: true }}
             whileInView={{ opacity: 1, x: 0 }}

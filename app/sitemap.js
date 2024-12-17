@@ -28,5 +28,11 @@ export default async function sitemap() {
     {
       url: `${process.env.NEXTAUTH_URL}/services`,
     },
+    {
+      url: `${process.env.NEXTAUTH_URL}/privacy-policy`,
+    },
+    {
+      url: `${process.env.NEXTAUTH_URL}/cookie-policy`,
+    },
   ];
 }
