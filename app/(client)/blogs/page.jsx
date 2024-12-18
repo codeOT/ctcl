@@ -9,10 +9,10 @@ export const revalidate = 30;
 export const metadata = {
   title: "Blogs",
   openGraph: {
-    url: "https://cardinaltorch.com/blogs",
+    url: "https://www.cardinaltorch.com/blogs",
     type: "website",
   },
-  url: "https://cardinaltorch.com/blogs",
+  url: "https://www.cardinaltorch.com/blogs",
   alternates: {
     canonical: "/blogs",
   },

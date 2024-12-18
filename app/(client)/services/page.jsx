@@ -3,14 +3,14 @@ import Header from "@components/service_components/Header";
 import Product from "@components/service_components/Product";
 
 export const metadata = {
-  title: "Services",
+  title: "Products &amp; Services",
   description:
     "Cardinal Torch is strong player in global Cocoa trade, shipping up to 200MT of cocoa products to overseas buyers monthly",
   openGraph: {
-    url: "https://cardinaltorch.com/services",
+    url: "https://www.cardinaltorch.com/services",
     type: "website",
   },
-  url: "https://cardinaltorch.com/services",
+  url: "https://www.cardinaltorch.com/services",
   alternates: {
     canonical: "/services",
   },

@@ -3,10 +3,10 @@ import Link from "next/link";
 export const metadata = {
   title: "Cookie Policy",
   openGraph: {
-    url: "https://cardinaltorch.com/cookie-policy",
+    url: "https://www.cardinaltorch.com/cookie-policy",
     type: "website",
   },
-  url: "https://cardinaltorch.com/cookie-policy",
+  url: "https://www.cardinaltorch.com/cookie-policy",
   alternates: {
     canonical: "/cookie-policy",
   },

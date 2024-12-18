@@ -10,10 +10,17 @@ export const metadata = {
   description:
     "David is an astute business professional with over twenty years of successful business experience in various sectors including commodity trading",
   openGraph: {
-    url: "https://cardinaltorch.com/about-us/team",
+    url: "https://www.cardinaltorch.com/about-us/team",
     type: "website",
+    images: [
+      {
+        url: "https://www.cardinaltorch.com/opengraph-image.png?2d14161984ee4deb",
+        width: 1200,
+        height: 630,
+      },
+    ],
   },
-  url: "https://cardinaltorch.com/about-us/team",
+  url: "https://www.cardinaltorch.com/about-us/team",
   alternates: {
     canonical: "/about-us/team",
   },

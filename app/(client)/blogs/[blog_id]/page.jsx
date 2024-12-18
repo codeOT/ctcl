@@ -44,7 +44,7 @@ export async function generateMetadata({ params }, parent) {
     creator: "Jacobs Oluwatoyin",
     publisher: `${blog?.author.personal_info.first_name} ${blog?.author.personal_info.last_name}`,
     openGraph: {
-      url: `https://cardinaltorch.com/blogs/${blog_id}`,
+      url: `https://www.cardinaltorch.com/blogs/${blog_id}`,
       images: [
         {
           url: blog?.banner,

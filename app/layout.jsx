@@ -11,10 +11,6 @@ export const metadata = {
   metadataBase: new URL("https://www.cardinaltorch.com"),
   alternates: {
     canonical: "/",
-    languages: {
-      "en-US": "/en-US",
-      "de-DE": "/de-DE",
-    },
   },
   title: {
     default: "Cardinal Torch",
@@ -23,10 +19,10 @@ export const metadata = {
   description:
     "We Are Redefining Africa's Commodity Supply Chain. We are engaged in the business of commodities trade. Our primary products are Cocoa, Soya, Coffee & Cashew.",
 
-  url: "https://cardinaltorch.com",
+  url: "https://www.cardinaltorch.com",
   siteName: "Cardinal Torch",
   openGraph: {
-    url: "https://cardinaltorch.com",
+    url: "https://www.cardinaltorch.com",
     type: "website",
   },
   twitter: {

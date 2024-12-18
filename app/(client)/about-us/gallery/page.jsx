@@ -6,10 +6,10 @@ export const metadata = {
   description:
     "Browse through a collection of our favorite work, each reflecting our passion and attention to detail. We’re excited to share our journey with you.",
   openGraph: {
-    url: "https://cardinaltorch.com/about-us/gallery",
+    url: "https://www.cardinaltorch.com/about-us/gallery",
     type: "website",
   },
-  url: "https://cardinaltorch.com/about-us/gallery",
+  url: "https://www.cardinaltorch.com/about-us/gallery",
   alternates: {
     canonical: "/about-us/gallery",
   },

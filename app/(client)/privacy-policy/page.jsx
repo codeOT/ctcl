@@ -19,10 +19,10 @@ import YourPrivacyRights from "@components/privacy_policy_components/YourPrivacy
 export const metadata = {
   title: "Privacy Policy",
   openGraph: {
-    url: "https://cardinaltorch.com/privacy-policy",
+    url: "https://www.cardinaltorch.com/privacy-policy",
     type: "website",
   },
-  url: "https://cardinaltorch.com/privacy-policy",
+  url: "https://www.cardinaltorch.com/privacy-policy",
   alternates: {
     canonical: "/privacy-policy",
   },

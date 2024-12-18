@@ -20,10 +20,17 @@ export const metadata = {
   description:
     "Cardinal Torch is a leading player in the field of commodity trade such as agricultural products; and, in the innovation of efficient, sustainable energy.",
   openGraph: {
-    url: "https://cardinaltorch.com/about-us",
+    url: "https://www.cardinaltorch.com/about-us",
+    images: [
+      {
+        url: "https://www.cardinaltorch.com/opengraph-image.png?2d14161984ee4deb",
+        width: 1200,
+        height: 630,
+      },
+    ],
     type: "website",
   },
-  url: "https://cardinaltorch.com/about-us",
+  url: "https://www.cardinaltorch.com/about-us",
   type: "website",
 };
 
