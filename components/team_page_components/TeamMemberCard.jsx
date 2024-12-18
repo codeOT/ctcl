@@ -22,7 +22,7 @@ const TeamMemberCard = ({ img, name, job_title, desc }) => {
         />
         <div className="flex flex-col gap-2 p-3 ">
           <div className="flex flex-col">
-            <h1 className="font-medium text-gray-500 capitalize">{name}</h1>
+            <h2 className="font-medium text-gray-500 capitalize">{name}</h2>
             <p className="text-primary text-sm line-clamp-1 capitalize">
               {job_title}
             </p>

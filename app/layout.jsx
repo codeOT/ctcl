@@ -8,7 +8,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  metadataBase: new URL("https://cardinaltorch.com"),
+  metadataBase: new URL("https://www.cardinaltorch.com"),
   alternates: {
     canonical: "/",
     languages: {
