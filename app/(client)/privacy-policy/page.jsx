@@ -21,6 +21,13 @@ export const metadata = {
   openGraph: {
     url: "https://www.cardinaltorch.com/privacy-policy",
     type: "website",
+    images: [
+      {
+        url: "https://www.cardinaltorch.com/opengraph-image.png?2d14161984ee4deb",
+        width: 1200,
+        height: 630,
+      },
+    ],
   },
   url: "https://www.cardinaltorch.com/privacy-policy",
   alternates: {
