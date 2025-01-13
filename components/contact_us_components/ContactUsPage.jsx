@@ -180,7 +180,7 @@ const ContactUsPage = () => {
             marginheight="0"
             marginwidth="0"
             style={{ border: 0, display: loading ? "none" : "block" }}
-            src="https://maps.google.com/maps?width=520&amp;height=400&amp;hl=en&amp;q=19,%20Sinari%20Daranijo%20Street,%20Victoria%20island%20Lagos+(Cardinal%20Torch%20Company%20Limited)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+            src="https://maps.google.com/maps?width=520&amp;height=400&amp;hl=en&amp;q=19,%20Sinari%20Daranijo%20Street,%20Victoria%20island%20Lagos+(Cardinal%20Torch%20Company%20Limited)&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
             onLoad={handleLoad}
           >
             <a href="https://www.gps.ie/">gps tracker sport</a>

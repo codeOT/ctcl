@@ -41,12 +41,21 @@ import sesame_img from "./sesame_img.jpg";
 import cashews_img from "./cashews_img.jpg";
 import login_banner from "./login_banner.jpg";
 import coffee_img from "./coffee_img.avif";
+import trade_seseme_img from "./trade-seseme.png";
+// import hand_img from "./hand.jpg";
+import seseme_bag_img from "./sesame-bag.png";
 
 import product1 from "./pro1.png";
 import product2 from "./pro2.png";
 import product3 from "./pro3.png";
 import product4 from "./pro4.png";
 import product5 from "./pro5.png";
+
+import cash_advance from "./cash-advance.png";
+import cash_against_documents from "./cash-against-documents.png";
+import letter_of_credit_icon from "./letter-of-credit-icon.png";
+
+import whatsapp__white_icon from "./whatsapp__white_icon.png";
 
 export const url = " http://cardinaltorch.com";
 
@@ -55,6 +64,8 @@ export const assets = {
   bean_bg_illustration,
   blog_not_found_illustration,
   cardinal_energies_logo,
+  cash_advance,
+  cash_against_documents,
   cashews_img,
   cocoa_bg_illustration,
   cocoa_img,
@@ -69,6 +80,7 @@ export const assets = {
   hero_img_2,
   hero_img_3,
   instagram_icon,
+  letter_of_credit_icon,
   linkedin_icon,
   location_icon,
   login_banner,
@@ -95,6 +107,10 @@ export const assets = {
   twitter_icon,
   vision_icon,
   vission_mission_pic,
+  trade_seseme_img,
+  // hand_img,
+  whatsapp__white_icon,
+  seseme_bag_img,
 
   default_profile_img:
     "https://utfs.io/f/7wGKpe9yAmvsyZSYh6xikucFQWzwOeSRqNth9YvdAK53b84V",

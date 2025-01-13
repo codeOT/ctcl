@@ -1,4 +1,5 @@
 "use client";
+import { ArrowDownToLine, Download } from "lucide-react";
 import { motion } from "framer-motion";
 
 const CompanyProfile = () => {
@@ -7,13 +8,16 @@ const CompanyProfile = () => {
       <div className="flex flex-col items-center gap-3 text-center">
         <p className="">Download our Company Profile</p>
 
-        <motion.button
+        <motion.a
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.9 }}
-          className="font-['Montserrat'] bg-primary hover:bg-secondary text-white  px-[25px] py-[10px] rounded-full "
+          href="/CTCL-company-profile.pdf"
+          download={true}
+          className=" flex items-center gap-2 bg-primary hover:bg-secondary text-white  px-7 py-3 rounded-full cursor-pointer "
         >
           Download
-        </motion.button>
+          <ArrowDownToLine className="stroke-[1.5px] size-5" />
+        </motion.a>
       </div>
     </section>
   );

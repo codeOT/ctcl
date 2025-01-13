@@ -41,7 +41,7 @@ const CookieBanner = () => {
             initial={{ opacity: 0, y: 100 }}
             exit={{ opacity: 0, y: 200 }}
             animate={{ opacity: 1, y: 0 }}
-            className="fixed bottom-0 inset-x-0 bg-white py-7 z-[99] border-t "
+            className="fixed bottom-0 inset-x-0 bg-white py-7 z-[99] border-t"
           >
             <div className="max-w-[1280px] mx-auto w-full px-8 flex tab-s:flex-col tab-s:items-end gap-10 items-center justify-between">
               <div>

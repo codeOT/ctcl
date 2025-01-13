@@ -6,12 +6,14 @@ import { Toaster } from "react-hot-toast";
 import GoogleAnalytics from "@components/GoogleAnalytics";
 import CookieBanner from "@components/CookieBanner";
 import ClientAppContextProvider from "@context/ClientAppContext";
+import FacebookPixel from "@components/FaceBookPixel";
 // import CommodityTradePrices from "@components/CommodityTradePrices";
 
 const layout = ({ children }) => {
   return (
     <section className="w-full h-full overflow-hidden min-h-screen">
       <ClientAppContextProvider>
+        <FacebookPixel />
         <GoogleAnalytics GA_MEASUREMENT_ID="G-F2C0Q2XPLG" />
         <CookieBanner />
         <NewsLetterPopUp />
