@@ -6,7 +6,8 @@ import { Toaster } from "react-hot-toast";
 import GoogleAnalytics from "@components/GoogleAnalytics";
 import CookieBanner from "@components/CookieBanner";
 import ClientAppContextProvider from "@context/ClientAppContext";
-import FacebookPixel from "@components/FaceBookPixel";
+// import FacebookPixel from "@components/FaceBookPixel";
+import FacebookPixel from "../../components/FacebookPixel";
 // import CommodityTradePrices from "@components/CommodityTradePrices";
 
 const layout = ({ children }) => {
