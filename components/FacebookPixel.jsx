@@ -1,6 +1,6 @@
 "use client";
 
-import { FB_PIXEL_ID, pageview } from "@lib/config/fpixel";
+import * as pixel from "@lib/config/fpixel";
 import { usePathname } from "@node_modules/next/navigation";
 import { useEffect, useState } from "react";
 import Script from "@node_modules/next/script";
@@ -13,7 +13,7 @@ const FacebookPixel = () => {
     if (!loaded) {
       return;
     }
-    pageview();
+    pixel.pageview();
   }, [pathname, loaded]);
 
   return (
@@ -23,7 +23,7 @@ const FacebookPixel = () => {
         src="/scripts/pixel.js"
         strategy="afterInteractive"
         onLoad={() => setLoaded(true)}
-        data-pixel-id={FB_PIXEL_ID}
+        data-pixel-id={pixel.FB_PIXEL_ID}
       />
     </div>
   );
