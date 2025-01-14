@@ -63,7 +63,10 @@ const page = () => {
               Delivering Sesame Trade Solutions to Empower Global Markets and
               Supply Chains
             </p>
-            <p className="body-text max-w-[640px]">
+            <p className="body-text max-w-[720px]">
+              We’re currently engaged in the business of commodities trading and
+              processing with offerings that spans the entire value chain from
+              plantation to production, processing, exports & distribution.
               Sesame seeds are a key global commodity, valued for their
               versatility and nutrition. Our trade desk connects producers,
               processors, and buyers, offering high-quality sesame varieties
