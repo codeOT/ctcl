@@ -1,26 +1,40 @@
 import Image from "next/image";
 import { assets } from "@assets/assets";
 import Product from "@components/service_components/Product";
-import Partners from "@components/home_page_components/Partners";
 import Link from "@node_modules/next/link";
 import WhatsAppIcon from "@components/WhatsAppIcon";
+
+export const metadata = {
+  title: "Sesame Trade Desk",
+  description:
+    "Our sesame export operations are equipped to handle up to 120 metric tons per month, combining capacity with expert and smart solutions to meet the demands of global markets efficiently.",
+  openGraph: {
+    url: "https://www.cardinaltorch.com/services/sesame-trade",
+    type: "website",
+    images: [
+      {
+        url: "https://www.cardinaltorch.com/opengraph-image.png?2d14161984ee4deb",
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
+  url: "https://www.cardinaltorch.com/services/sesame-trade",
+  alternates: {
+    canonical: "/services/sesame-trade",
+  },
+  type: "website",
+};
 
 const page = () => {
   return (
     <div>
       <div className="bg-white">
-        {/* <Image
-          src={assets.hand_img}
-          alt=""
-          priority
-          className="min-w-full absolute z-10 h-screen object-cover overflow-hidden object-center  "
-        /> */}
-
-        <main className="h-[100vh] lg:p-16 bg-gradient-to-r from-green-100 to-white relative overflow-hidden pt-20 ">
+        <main className="h-[100vh] phone:h-full lg:p-16 bg-gradient-to-r from-green-100 to-white relative overflow-hidden pt-20 ">
           <div className="absolute top-0 left-0 w-40 h-40 bg-green-600 rounded-full blur-xl opacity-30"></div>
           <div className="absolute bottom-0 right-0 w-40 h-40 bg-orange-500  rounded-full blur-xl opacity-30"></div>
 
-          <div className="flex flex-col justify-between lg:flex-row items-center gap-12  px-20 py-16 phone:p-10 phone:shadow-none tab:mt-0 rounded-lg">
+          <div className="flex flex-col justify-between lg:flex-row items-center gap-12  px-20 py-16 phone:px-10 phone:pt-5 phone:pb-10 phone:shadow-none tab:mt-0 rounded-lg">
             <div id="left-sesame-trade-hero-section" className="lg:w-1/2 z-1 b">
               <h1 className="text-5xl font-bold text-gray-800 capitalize">
                 Sesame seed <br /> trade{" "}
@@ -40,7 +54,7 @@ const page = () => {
             </div>
 
             <div
-              className=" rounded-md overflow-hidden w-80 h-96 flex items-center justify-center
+              className="phone:hidden rounded-md overflow-hidden w-80 h-96 flex items-center justify-center
               mx-auto border-8 border-transparent  shadow-lg"
             >
               <Image
@@ -82,8 +96,8 @@ const page = () => {
       </div>
 
       {/* price / ton */}
-      <div className="px-36">
-        <div className="flex flex-row-reverse px-[4rem] m-auto items-center gap-20 py-14 phone:grid-cols-1 phone:w-full ">
+      <div className="px-36 tab:px-0">
+        <div className="flex flex-row-reverse phone:flex-col phone:justify-center px-[4rem] m-auto items-center gap-20 py-14 phone:w-full ">
           <div className="phone:text-center w-full flex flex-col gap-4">
             <h1 className="section-big-text phone:text-2xl capitalize">
               Transparent & <br /> Competitive Pricing
@@ -105,7 +119,7 @@ const page = () => {
             <Image
               src={assets.seseme_bag_img}
               alt="s"
-              className="w-72 h-auto object-cover"
+              className="w-72 h-auto object-cover phone:m-auto"
             />
           </div>
         </div>
@@ -115,7 +129,7 @@ const page = () => {
       </div>
       {/* Shipping terms */}
       <div className="my-10">
-        <section className="relative px-48 tab:px-28 ">
+        <section className="relative px-48 tab:px-10 ">
           <div className="text-center">
             <h2 className="small-section-title text-primary py-10">
               Shipping Terms
@@ -242,12 +256,12 @@ const page = () => {
         </section>
       </div>
 
-      <div className="w-full px-20   py-10">
+      <div className="w-full px-12 py-10 phone:px-0">
         <div className="flex flex-col px-[5rem] w-full items-center gap-14">
-          <h2 className="small-section-title text-center   text-primary">
+          <h2 className="small-section-title text-center text-primary">
             Payment Terms
           </h2>
-          <div className="grid grid-cols-3 gap-10">
+          <div className="grid grid-cols-3 phone:grid-cols-1 gap-10">
             <div className="flex flex-col gap-5 items-center">
               <div className="w-20 h-20 flex items-end">
                 <Image
@@ -303,7 +317,7 @@ const page = () => {
       <div className="px-[10vw] py-[20px] ">
         <h1 className="py-7 text-2xl">Other Products</h1>
         <div className="bg-white flex flex-col gap-[5vw] phone:px-[5vw] w-full">
-          <Product />
+          <Product eliminate={"Sesame Seed"} />
         </div>
       </div>
     </div>
