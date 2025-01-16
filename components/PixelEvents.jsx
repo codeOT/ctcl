@@ -11,6 +11,7 @@ export const FaceBookPixelEvents = () => {
     import("react-facebook-pixel")
       .then((x) => x.default)
       .then((ReactPixel) => {
+        ReactPixel.revokeConsent();
         ReactPixel.init("1797330097725597");
         ReactPixel.pageView();
       });

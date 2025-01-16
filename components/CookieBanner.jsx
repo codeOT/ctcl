@@ -23,6 +23,11 @@ const CookieBanner = () => {
 
   useEffect(() => {
     const consentValue = cookieConsent ? "granted" : "denied";
+    const fbpixelConsentValue = cookieConsent ? "grant" : "revoke";
+
+    if (typeof window.fbq !== "undefined") {
+      window.fbq("consent", fbpixelConsentValue);
+    }
 
     window.gtag("consent", "update", {
       analytics_storage: consentValue,
