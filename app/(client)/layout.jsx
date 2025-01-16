@@ -14,10 +14,12 @@ const layout = ({ children }) => {
   return (
     <section className="w-full h-full overflow-hidden min-h-screen">
       <ClientAppContextProvider>
+        <Suspense fallback={null}>
+          <FacebookPixel />
+        </Suspense>
         {/* <Suspense fallback={null}>
           <FaceBookPixelEvents />
         </Suspense> */}
-        <FacebookPixel />
         <GoogleAnalytics GA_MEASUREMENT_ID="G-F2C0Q2XPLG" />
         <CookieBanner />
         <NewsLetterPopUp />
