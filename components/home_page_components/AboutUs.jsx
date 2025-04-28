@@ -31,7 +31,7 @@ const AboutUs = () => {
           Our company was established with the objective of transforming the
           commodity and agricultural trading sector in Nigeria and Africa by
           engaging in large-scale commodity trading and processing into semi and
-          finished agraaicultural commodities with a particular emphasis on
+          finished agricultural commodities with a particular emphasis on
           enhancing efficiency, productivity, and sustainability.
         </motion.p>
 
