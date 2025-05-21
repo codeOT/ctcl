@@ -35,16 +35,27 @@ const Management = () => {
         <NoDataMessage message={"No Management Team Member yet"} />
       ) : (
         <div className="grid grid-cols-auto-fill-280 gap-7 h-full">
-          {management.map((member, index) => (
-            <div key={index}>
-              <TeamMemberCard
-                img={member.img}
-                name={member.name}
-                job_title={member.role}
-                desc={member.desc}
-              />
-            </div>
-          ))}
+          <div></div>
+          <TeamMemberCard
+            img={management[0].img}
+            name={management[0].name}
+            job_title={management[0].role}
+            desc={management[0].desc}
+          />
+          <div></div>
+          {management.map((member, index) => {
+            if (index === 0) return null;
+            return (
+              <div key={index}>
+                <TeamMemberCard
+                  img={member.img}
+                  name={member.name}
+                  job_title={member.role}
+                  desc={member.desc}
+                />
+              </div>
+            );
+          })}
         </div>
       )}
       <Image

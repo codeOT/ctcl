@@ -34,9 +34,18 @@ const Board = () => {
       ) : !boardMembers.length ? (
         <NoDataMessage message={"No Board of Directors yet"} />
       ) : (
-        <div className="flex flex-col items-center gap-10">
-          <div className="grid grid-cols-auto-fill-280 gap-7">
+        <div className="flex flex-col items-center w-fit gap-10">
+          <div className="grid grid-cols-auto-fill-280 w-fit items-center justify-center gap-7">
+            <div></div>
+            <TeamMemberCard
+              img={boardMembers[0].img}
+              name={boardMembers[0].name}
+              job_title={boardMembers[0].role}
+              desc={boardMembers[0].desc}
+            />
+            <div></div>
             {boardMembers.map((member, index) => {
+              if (index === 0) return null;
               return (
                 <div key={index}>
                   <TeamMemberCard
