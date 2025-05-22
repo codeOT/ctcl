@@ -34,28 +34,31 @@ const Management = () => {
       ) : !management.length ? (
         <NoDataMessage message={"No Management Team Member yet"} />
       ) : (
-        <div className="grid grid-cols-auto-fill-280 gap-7 h-full">
-          <div></div>
-          <TeamMemberCard
-            img={management[0].img}
-            name={management[0].name}
-            job_title={management[0].role}
-            desc={management[0].desc}
-          />
-          <div></div>
-          {management.map((member, index) => {
-            if (index === 0) return null;
-            return (
-              <div key={index}>
-                <TeamMemberCard
-                  img={member.img}
-                  name={member.name}
-                  job_title={member.role}
-                  desc={member.desc}
-                />
-              </div>
-            );
-          })}
+        <div className="flex flex-col items-center gap-7 justify-center">
+          <div className="max-w-[380px] w-full">
+            <TeamMemberCard
+              img={management[0].img}
+              name={management[0].name}
+              job_title={management[0].role}
+              desc={management[0].desc}
+            />
+          </div>
+
+          <div className="grid grid-cols-auto-fill-280 gap-7 h-full">
+            {management.map((member, index) => {
+              if (index === 0) return null;
+              return (
+                <div key={index}>
+                  <TeamMemberCard
+                    img={member.img}
+                    name={member.name}
+                    job_title={member.role}
+                    desc={member.desc}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
       <Image
