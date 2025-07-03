@@ -120,7 +120,7 @@ const Navbar = () => {
             alt="Cardinal Torch Logo"
             className={`${
               navbarShadow ? "mt-0" : "mt-3"
-            } h-[26px] w-auto duration-75 select-none`}
+            } h-[30px] w-auto duration-75 select-none`}
             priority={true}
           />
         </motion.div>

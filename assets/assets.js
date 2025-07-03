@@ -29,7 +29,10 @@ import location_icon from "./location_icon.png";
 
 import blog_not_found_illustration from "./blog_not_found_illustration.png";
 import quality_illustration from "./quality_illustration.png";
+
 import cardinal_energies_logo from "./cardinal_energies_logo.png";
+import ctcl_uk_logo from "./CTCL-UK-LOGO-BLACK.png";
+
 import cooperative_img from "./cooperative_img.png";
 import bean_bg_illustration from "./bean_bg_illustration.png";
 import cocoa_bg_illustration from "./cocoa_bg_illustration.png";
@@ -74,6 +77,7 @@ export const assets = {
   cooperative_img,
   corporate_resources_icon,
   creating_data_illustration,
+  ctcl_uk_logo,
   ETG_icon,
   health_safety_illustration,
   hero_img_1,
