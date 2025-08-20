@@ -11,7 +11,7 @@ const CompanyProfile = () => {
         <motion.a
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.9 }}
-          href="/CTCL-Company-Profile.pdf"
+          href="/Cardinal-Torch-Company-Limited-Company-Profile.pdf"
           download={true}
           className=" flex items-center gap-2 bg-primary hover:bg-secondary text-white  px-7 py-3 rounded-full cursor-pointer ">
           Download
