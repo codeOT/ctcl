@@ -184,8 +184,7 @@ const BlogEditor = ({ blog_id }) => {
               onClick={() =>
                 document.getElementById(confirmDelModalIdName).showModal()
               }
-              className="bttn-red text-xs"
-            >
+              className="bttn-red text-xs">
               Delete
             </button>
           )}
@@ -198,21 +197,18 @@ const BlogEditor = ({ blog_id }) => {
             className="text-2xl font-medium w-full resize-none outline-none leading-tight placeholder:opacity-40 px-2"
             onKeyDown={handleTitleKeyDown}
             onFocus={handleTitleChange}
-            onChange={handleTitleChange}
-          ></textarea>
+            onChange={handleTitleChange}></textarea>
 
           <div className="flex phone:w-full gap-3 min-w-fit text-xs">
             <button
               onClick={handleSaveDraft}
-              className="bttn-outline phone:w-full"
-            >
+              className="bttn-outline phone:w-full">
               Save Draft
             </button>
 
             <button
               onClick={handlePublishEvent}
-              className="bttn-primary phone:w-full"
-            >
+              className="bttn-primary phone:w-full">
               Publish
             </button>
           </div>

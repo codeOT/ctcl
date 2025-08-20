@@ -11,10 +11,9 @@ const CompanyProfile = () => {
         <motion.a
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.9 }}
-          href="/CTCL-company-profile.pdf"
+          href="/CTCL-Company-Profile.pdf"
           download={true}
-          className=" flex items-center gap-2 bg-primary hover:bg-secondary text-white  px-7 py-3 rounded-full cursor-pointer "
-        >
+          className=" flex items-center gap-2 bg-primary hover:bg-secondary text-white  px-7 py-3 rounded-full cursor-pointer ">
           Download
           <ArrowDownToLine className="stroke-[1.5px] size-5" />
         </motion.a>

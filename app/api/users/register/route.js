@@ -5,7 +5,8 @@ import validator from "validator";
 import bcrypt from "bcrypt";
 import nodemailer from "nodemailer";
 
-const passwordRegex = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,20}$/;
+const passwordRegex =
+  /c^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,20}$/;
 
 const genPass = () => {
   const upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
