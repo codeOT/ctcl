@@ -4,15 +4,15 @@ const Subsidiary = () => {
   return (
     <section className="flex flex-col gap-5 items-center">
       <h2 className="small-section-title text-primary">Our Subsidiaries</h2>
-      <div className="flex flex-wrap items-center justify-center gap-10">
+      <div className="flex items-center gap-10">
         <Image
-          className="h-[40px] w-auto min-w-max"
+          className="w-[200px] phone:w-[100px]"
           src={assets.cardinal_energies_logo}
           alt="Cardinal Energies"
         />
         <Image
-          className="h-[40px] w-auto min-w-max"
-          src={assets.ctcl_uk_logo}
+          className="w-[200px] phone:w-[100px]"
+          src={assets.logo_black}
           alt="Cardinal Torch Company Limited UK"
         />
       </div>

@@ -31,7 +31,8 @@ const WhyUs = () => {
         viewport={{ once: true }}
         initial={{ opacity: 0, x: -100 }}
         transition={{ duration: 0.5, delay: 1 }}
-        className=" w-full ">
+        className=" w-full "
+      >
         <div className="flex flex-col gap-7 items-start w-[70%] tab-m:w-[100%]">
           <p className="font-light text-sm w-full">Why Us</p>
           <h2 className="text-4xl font-bold leading-tight">
@@ -61,12 +62,13 @@ const WhyUs = () => {
         initial={{ opacity: 0, x: 100 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 1 }}
-        className="flex flex-col gap-7 w-full items-start tab-m:items-center">
+        className="flex flex-col gap-7 w-full items-start tab-m:items-center"
+      >
         <p className="font-light text-sm">About Us</p>
         <h2 className="text-4xl font-bold leading-tight">
           “ We’re remaining in the lead through strategic value Management. ”
         </h2>
-        <p className="font-light text-sm text-gray-500 ">
+        <p className="font-light text-sm ">
           Our corporate policies are integral to building and maintaining a
           positive reputation, fostering long-term relationships with
           stakeholders, and achieving sustainable success.

@@ -28,42 +28,23 @@ const Management = () => {
   return (
     <section className="relative">
       {!management ? (
-        <div className="flex flex-col items-center gap-7 justify-center">
-          <div className="max-w-[380px] w-full [@media(max-width:652px)]:max-w-full">
-            <TeamCardSkeleton cards={1} />
-          </div>
-          <div className="grid grid-cols-auto-fill-280 [@media(min-width:1338px)]:grid-cols-3 gap-x-7 gap-y-10 h-full w-full">
-            <TeamCardSkeleton cards={6} />
-          </div>
+        <div className="grid grid-cols-auto-fill-280 gap-7 h-full">
+          <TeamCardSkeleton cards={5} />
         </div>
       ) : !management.length ? (
         <NoDataMessage message={"No Management Team Member yet"} />
       ) : (
-        <div className="flex flex-col items-center gap-7 justify-center">
-          <div className="max-w-[380px] w-full [@media(max-width:652px)]:max-w-full">
-            <TeamMemberCard
-              img={management[0].img}
-              name={management[0].name}
-              job_title={management[0].role}
-              desc={management[0].desc}
-            />
-          </div>
-
-          <div className="grid grid-cols-auto-fill-280 [@media(min-width:1338px)]:grid-cols-3 gap-x-7 gap-y-10 h-full">
-            {management.map((member, index) => {
-              if (index === 0) return null;
-              return (
-                <div key={index}>
-                  <TeamMemberCard
-                    img={member.img}
-                    name={member.name}
-                    job_title={member.role}
-                    desc={member.desc}
-                  />
-                </div>
-              );
-            })}
-          </div>
+        <div className="grid grid-cols-auto-fill-280 gap-7 h-full">
+          {management.map((member, index) => (
+            <div key={index}>
+              <TeamMemberCard
+                img={member.img}
+                name={member.name}
+                job_title={member.role}
+                desc={member.desc}
+              />
+            </div>
+          ))}
         </div>
       )}
       <Image

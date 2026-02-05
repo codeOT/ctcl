@@ -29,10 +29,7 @@ import location_icon from "./location_icon.png";
 
 import blog_not_found_illustration from "./blog_not_found_illustration.png";
 import quality_illustration from "./quality_illustration.png";
-
 import cardinal_energies_logo from "./cardinal_energies_logo.png";
-import ctcl_uk_logo from "./CTCL-UK-LOGO-BLACK.png";
-
 import cooperative_img from "./cooperative_img.png";
 import bean_bg_illustration from "./bean_bg_illustration.png";
 import cocoa_bg_illustration from "./cocoa_bg_illustration.png";
@@ -45,20 +42,18 @@ import cashews_img from "./cashews_img.jpg";
 import login_banner from "./login_banner.jpg";
 import coffee_img from "./coffee_img.avif";
 import trade_seseme_img from "./trade-seseme.png";
-// import hand_img from "./hand.jpg";
-import seseme_bag_img from "./sesame-bag.png";
+import hand_img from "./hand.jpg";
+import seseme_bag_img from "./seseme-bag.png";
+import hc from "./hc.png";
+import hc2 from "./hc2.jpg";
+
+
 
 import product1 from "./pro1.png";
 import product2 from "./pro2.png";
 import product3 from "./pro3.png";
 import product4 from "./pro4.png";
 import product5 from "./pro5.png";
-
-import cash_advance from "./cash-advance.png";
-import cash_against_documents from "./cash-against-documents.png";
-import letter_of_credit_icon from "./letter-of-credit-icon.png";
-
-import whatsapp__white_icon from "./whatsapp__white_icon.png";
 
 export const url = " http://cardinaltorch.com";
 
@@ -67,24 +62,22 @@ export const assets = {
   bean_bg_illustration,
   blog_not_found_illustration,
   cardinal_energies_logo,
-  cash_advance,
-  cash_against_documents,
   cashews_img,
   cocoa_bg_illustration,
   cocoa_img,
   coffee_img,
+  hc,
+  hc2,
   commodity_processing_icon,
   cooperative_img,
   corporate_resources_icon,
   creating_data_illustration,
-  ctcl_uk_logo,
   ETG_icon,
   health_safety_illustration,
   hero_img_1,
   hero_img_2,
   hero_img_3,
   instagram_icon,
-  letter_of_credit_icon,
   linkedin_icon,
   location_icon,
   login_banner,
@@ -112,9 +105,9 @@ export const assets = {
   vision_icon,
   vission_mission_pic,
   trade_seseme_img,
-  // hand_img,
-  whatsapp__white_icon,
+  hand_img,
   seseme_bag_img,
+  
 
   default_profile_img:
     "https://utfs.io/f/7wGKpe9yAmvsyZSYh6xikucFQWzwOeSRqNth9YvdAK53b84V",

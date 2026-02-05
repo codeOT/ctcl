@@ -1,15 +1,14 @@
 import Skeleton from "react-loading-skeleton";
 
-const TeamCardSkeleton = ({ cards, className }) => {
+const TeamCardSkeleton = ({ cards }) => {
   return Array(cards)
     .fill(0)
     .map((card, index) => (
-      <div
-        className={`border rounded-lg w-full h-full bg-transparent overflow-hidden ${className}`}>
-        <div className="aspect-[5/4] w-[100%] rounded-t-lg h-auto bg-gray-100 ">
+      <div className=" border rounded-md w-full h-full bg-white overflow-hidden">
+        <div className="aspect-[5/4] w-[100%] rounded-t-md h-auto bg-gray-100 ">
           <Skeleton width={"100%"} height={"100%"} />
         </div>
-        <div className="flex flex-col gap-2  mt-5 px-3 pb-3">
+        <div className="flex flex-col gap-2 p-3 ">
           <div className="flex flex-col">
             <h1 className="font-medium text-gray-500 w-[70%] capitalize">
               <Skeleton width={"100%"} height={"100%"} />

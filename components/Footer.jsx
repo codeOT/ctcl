@@ -92,7 +92,7 @@ const Footer = () => {
         </div>
         <div
           id="footer-content"
-          className="w-[100%] grid grid-cols-[1fr_1fr_1fr_2fr] gap-[80px] tab-m:grid-cols-2 tab-s:flex tab-s:flex-col tab-s:gap-[35px] "
+          className="w-[100%] grid grid-cols-[1fr_1fr_1fr_1.5fr] gap-[80px] tab-m:grid-cols-2 tab-s:flex tab-s:flex-col tab-s:gap-[35px] "
         >
           <div
             id="footer-content-1"
@@ -190,16 +190,12 @@ const Footer = () => {
             <h2 className="text-white font-extralight">GET IN TOUCH</h2>
             <ul className="flex flex-col gap-2">
               <Link
-                href="tel:+447349462230"
+                href="tel:+2349040244446"
                 className="hover:underline cursor-pointer"
               >
-                +44-7349-462230
+                +234-904-024-4446
               </Link>
-              <li className="">
-                <span className="font-medium"> Head Office:</span> 8, Derwent
-                Road, Hemel Hempstead, HP3 8Re, United Kingdom.
-              </li>
-              <li className="">
+              <li className=" ">
                 19b, Sinari Daranijo, Victoria Island, Lagos, Nigeria.
               </li>
             </ul>

@@ -3,7 +3,7 @@ import { assets } from "@assets/assets";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-const Product = ({ eliminate }) => {
+const Product = () => {
   const products = [
     {
       img: assets.cashews_img,
@@ -27,37 +27,32 @@ const Product = ({ eliminate }) => {
     },
     {
       img: assets.sesame_img,
-      name: "Sesame Seed",
+      name: "Seseme Seed",
       desc: "Nutritionally, sesame seeds are rich in healthy fats, protein, fiber, and a range of minerals like calcium, magnesium, and iron.",
     },
   ];
   return (
     <div className=" flex gap-3 phone:flex-col shrink-0 overflow-x-scroll pb-4">
-      {products.map((product, index) => {
-        if (product.name === eliminate) {
-          return null;
-        }
-        return (
-          <motion.div
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            initial={{ opacity: 0, x: -100 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            key={index}
-            className="flex flex-col gap-1 rounded-md border overflow-hidden min-w-[240px]"
-          >
-            <Image
-              src={product.img}
-              alt={product.name}
-              className="w-full aspect-[10/7] object-cover rounded-t-md overflow-hidden"
-            />
-            <div className="flex flex-col gap-1 p-3">
-              <h2>{product.name}</h2>
-              <p className="body-text">{product.desc}</p>
-            </div>
-          </motion.div>
-        );
-      })}
+      {products.map((product, index) => (
+        <motion.div
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          initial={{ opacity: 0, x: -100 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          key={index}
+          className="flex flex-col gap-1 rounded-md border overflow-hidden min-w-[240px]"
+        >
+          <Image
+            src={product.img}
+            alt={product.name}
+            className="w-full aspect-[10/7] object-cover rounded-t-md overflow-hidden"
+          />
+          <div className="flex flex-col gap-1 p-3">
+            <h2>{product.name}</h2>
+            <p className="body-text">{product.desc}</p>
+          </div>
+        </motion.div>
+      ))}
     </div>
   );
 };

@@ -28,33 +28,17 @@ const Board = () => {
   return (
     <section className="">
       {!boardMembers ? (
-        <div className="flex flex-col mx-auto  items-center w-full gap-10">
-          <div className="max-w-[380px] w-full [@media(max-width:652px)]:max-w-full">
-            <TeamCardSkeleton cards={1} />
-          </div>
-          <div className="grid grid-cols-auto-fill-280 [@media(min-width:997px)]:flex w-full items-center justify-center gap-7">
-            <TeamCardSkeleton cards={2} className="max-w-[380px]" />
-          </div>
+        <div className="grid grid-cols-auto-fill-280 gap-7">
+          <TeamCardSkeleton cards={5} />
         </div>
       ) : !boardMembers.length ? (
         <NoDataMessage message={"No Board of Directors yet"} />
       ) : (
-        <div className="flex flex-col mx-auto  items-center w-fit gap-10">
-          <div className="max-w-[380px] w-full [@media(max-width:652px)]:max-w-full">
-            <TeamMemberCard
-              img={boardMembers[0].img}
-              name={boardMembers[0].name}
-              job_title={boardMembers[0].role}
-              desc={boardMembers[0].desc}
-            />
-          </div>
-          <div className="grid grid-cols-auto-fill-280 [@media(min-width:997px)]:flex w-fit items-center justify-center gap-7">
+        <div className="flex flex-col items-center gap-10">
+          <div className="grid grid-cols-auto-fill-280 gap-7">
             {boardMembers.map((member, index) => {
-              if (index === 0) return null;
               return (
-                <div
-                  key={index}
-                  className=" [@media(min-width:997px)]:max-w-[380px] w-full">
+                <div key={index}>
                   <TeamMemberCard
                     img={member.img}
                     name={member.name}

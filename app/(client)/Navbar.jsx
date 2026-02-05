@@ -21,13 +21,13 @@ const Navbar = () => {
 
   useEffect(() => {
     if (
-      pathname.startsWith("/services") ||
+      pathname === "/services" ||
       pathname.startsWith("/blogs") ||
       pathname === "/about-us/team" ||
       pathname === "/contact-us" ||
       pathname === "/about-us/gallery" ||
       pathname === "/privacy-policy" ||
-      pathname === "/cookie-policy"
+      pathname === "/cookie-policy" 
     ) {
       return setServicePage(true);
     }
@@ -105,10 +105,9 @@ const Navbar = () => {
       initial="hidden"
       animate="show"
       className={`${
-        navbarShadow
-          ? "border-b  bg-white backdrop-blur-lg bg-opacity-90"
-          : " bg-transparent"
-      } flex fixed w-full top-0 z-50 tab-s:py-4 tab-s:px-[5vw]  justify-between px-[3vw] items-center duration-75 text-xs`}>
+        navbarShadow ? "border-b  bg-white" : " bg-transparent"
+      } flex fixed w-full top-0 z-50 tab-s:py-4 tab-s:px-[5vw]  justify-between px-[3vw] items-center duration-75 text-xs`}
+    >
       <Link href="/">
         <motion.div variants={item}>
           <Image
@@ -120,7 +119,7 @@ const Navbar = () => {
             alt="Cardinal Torch Logo"
             className={`${
               navbarShadow ? "mt-0" : "mt-3"
-            } h-[30px] w-auto duration-75 select-none`}
+            } h-[26px] w-auto duration-75 select-none`}
             priority={true}
           />
         </motion.div>
@@ -158,11 +157,13 @@ const Navbar = () => {
                   navbarShadow || servicePage
                     ? "hover:bg-gray-50"
                     : "hover:bg-gray-50 hover:bg-opacity-15"
-                } relative h-full duration-75`}>
+                } relative h-full duration-75`}
+              >
                 <motion.div
                   variants={item}
                   whileTap={{ scale: 0.9 }}
-                  className=" h-full flex flex-col">
+                  className=" h-full flex flex-col"
+                >
                   <div
                     className={`${
                       isActive(link.path)
@@ -170,14 +171,16 @@ const Navbar = () => {
                         : `${linkStyles}`
                     } ${
                       navbarShadow ? "mt-0" : "mt-3"
-                    } h-full flex items-center gap-2 duration-75  px-3`}>
+                    } h-full flex items-center gap-2 duration-75  px-3`}
+                  >
                     <p>{link.name}</p>
                     {(link.path === "/about-us" ||
                       link.path === "/services") && (
                       <i
                         className={` fi fi-br-angle-down  text-[8px] ${
                           !menuIsOpen ? "-rotate-180 mt-0 " : "rotate-0 mt-1"
-                        } duration-75`}></i>
+                        } duration-75`}
+                      ></i>
                     )}
                   </div>
                   {isActive(link.path) ? (
@@ -186,7 +189,8 @@ const Navbar = () => {
                       animate={{ width: "100%" }}
                       className={`h-[2px] w-full ${
                         navbarShadow || servicePage ? "bg-primary" : "bg-white"
-                      }`}></motion.div>
+                      }`}
+                    ></motion.div>
                   ) : (
                     <div className="h-[2px] w-full bg-transparent"></div>
                   )}
@@ -197,12 +201,14 @@ const Navbar = () => {
                         menuIsOpen ? "h-0 p-0 my-0 hidden" : "h-fit border"
                       } absolute ${
                         navbarShadow ? "top-[64px]" : "top-[52px]"
-                      } left-[50%] w-[125px] -translate-x-[50%] bg-white  overflow-hidden transition-all duration-75`}>
+                      } left-[50%] w-[125px] -translate-x-[50%] bg-white  overflow-hidden transition-all duration-75`}
+                    >
                       <div className="flex flex-col  gap-1 py-1">
                         <Link
                           onClick={() => setMenuIsOpen(true)}
                           href="/about-us/team"
-                          className="hover:bg-gray-100 p-3 duration-75">
+                          className="hover:bg-gray-100 p-3 duration-75"
+                        >
                           Our Team
                         </Link>
 
@@ -210,7 +216,8 @@ const Navbar = () => {
                         <Link
                           onClick={() => setMenuIsOpen(true)}
                           href="/about-us/gallery"
-                          className="hover:bg-gray-100 p-3 duration-75">
+                          className="hover:bg-gray-100 p-3 duration-75"
+                        >
                           Our Gallery
                         </Link>
                       </div>
@@ -225,13 +232,23 @@ const Navbar = () => {
                         menuIsOpen ? "h-0 p-0 my-0 hidden" : "h-fit border"
                       } absolute ${
                         navbarShadow ? "top-[64px]" : "top-[52px]"
-                      } left-[50%] w-[125px] -translate-x-[50%] bg-white  overflow-hidden transition-all duration-75`}>
+                      } left-[50%] w-[125px] -translate-x-[50%] bg-white  overflow-hidden transition-all duration-75`}
+                    >
                       <div className="flex flex-col  gap-1 py-1">
                         <Link
                           onClick={() => setMenuIsOpen(true)}
                           href="/services/sesame-trade"
-                          className="hover:bg-gray-100 p-3 duration-75">
+                          className="hover:bg-gray-100 p-3 duration-75"
+                        >
                           Sesame Trade
+                        </Link>
+                        <hr className="mx-1" />
+                        <Link
+                          onClick={() => setMenuIsOpen(true)}
+                          href="/services/hard-commodities"
+                          className="hover:bg-gray-100 p-3 duration-75"
+                        >
+                          Hard Commodities
                         </Link>
                       </div>
                     </div>
@@ -251,7 +268,8 @@ const Navbar = () => {
             whileTap={{ scale: 0.9 }}
             className={`${
               navbarShadow ? "mb-3" : "mb-0"
-            } mt-3 bg-primary hover:bg-secondary text-white px-5 py-3 rounded-full duration-100`}>
+            } mt-3 bg-primary hover:bg-secondary text-white px-5 py-3 rounded-full duration-100`}
+          >
             Contact Us
           </motion.button>
         </Link>
@@ -260,24 +278,28 @@ const Navbar = () => {
         onClick={() => {
           setNavIsOpen(true);
         }}
-        className=" hidden tab-s:block rounded-md bg-transparent p-2 hover:bg-gray-50 hover:bg-opacity-15 duration-75 cursor-pointer">
+        className=" hidden tab-s:block rounded-md bg-transparent p-2 hover:bg-gray-50 hover:bg-opacity-15 duration-75 cursor-pointer"
+      >
         <i
           className={`${
             navbarShadow || servicePage ? "text-black" : "text-white"
-          } fi fi-rr-menu-burger text-lg`}></i>
+          } fi fi-rr-menu-burger text-lg`}
+        ></i>
       </div>
 
       <div
         id="sidebar-navigation"
         className={`${
           navIsOpen ? "right-0" : "right-[-100vw]"
-        } hidden tab-s:block absolute bg-white h-[100vh] p-[20px] duration-[0.5s] w-[200px] z-50 top-0 shadow-[35px_0px_60px_-15px_rgba(0,0,0,70)]`}>
+        } hidden tab-s:block absolute bg-white h-[100vh] p-[20px] duration-[0.5s] w-[200px] z-50 top-0 shadow-[35px_0px_60px_-15px_rgba(0,0,0,70)]`}
+      >
         <div
           onClick={() => {
             setNavIsOpen(false);
             setAboutMenuIsOpen(true);
           }}
-          className="w-fit pr-3 py-3 aspect-square mt-2 mb-14 rounded-md active:scale-90">
+          className="w-fit pr-3 py-3 aspect-square mt-2 mb-14 rounded-md active:scale-90"
+        >
           <i className="fi fi-rr-cross text-lg "></i>
         </div>
         <ul className="flex flex-col gap-1">
@@ -302,17 +324,20 @@ const Navbar = () => {
                       setAboutMenuIsOpen(true);
                       setServiceMenuOpen(true);
                     }}
-                    className="text-[20px] py-3 w-full h-full">
+                    className="text-[20px] py-3 w-full h-full"
+                  >
                     {link.name}
                   </Link>
                   {(link.path === "/about-us" || link.path === "/services") && (
                     <div
                       onClick={() => setMenuIsOpen((prev) => !prev)}
-                      className="mr-2 hover:bg-gray-50 px-3 rounded-md flex items-center justify-center">
+                      className="mr-2 hover:bg-gray-50 px-3 rounded-md flex items-center justify-center"
+                    >
                       <i
                         className={`fi fi-rr-angle-down ${
                           !menuIsOpen ? "-rotate-180" : "rotate-0"
-                        } duration-75 cursor-pointer`}></i>
+                        } duration-75 cursor-pointer`}
+                      ></i>
                     </div>
                   )}
                 </div>
@@ -322,14 +347,16 @@ const Navbar = () => {
                       aboutMenuIsOpen
                         ? "gap-0 h-0 p-0 my-0"
                         : "gap-1 h-fit my-1"
-                    } flex flex-col  w-full text-[18px] overflow-hidden duration-75`}>
+                    } flex flex-col  w-full text-[18px] overflow-hidden duration-75`}
+                  >
                     <Link
                       onClick={() => {
                         setNavIsOpen(false);
                         setAboutMenuIsOpen(true);
                       }}
                       href="/about-us/team"
-                      className="py-4 ">
+                      className="py-4 "
+                    >
                       Our Team
                     </Link>
                     <hr />
@@ -339,7 +366,8 @@ const Navbar = () => {
                         setAboutMenuIsOpen(true);
                       }}
                       href="/about-us/gallery"
-                      className="py-4">
+                      className="py-4"
+                    >
                       Our Gallery
                     </Link>
                   </div>
@@ -351,15 +379,27 @@ const Navbar = () => {
                   <div
                     className={`${
                       menuIsOpen ? "gap-0 h-0 p-0 my-0" : "gap-1 h-fit my-1"
-                    } flex flex-col w-full text-[18px] overflow-hidden duration-75`}>
+                    } flex flex-col w-full text-[18px] overflow-hidden duration-75`}
+                  >
                     <Link
                       onClick={() => {
                         setNavIsOpen(false);
                         setMenuIsOpen(true);
                       }}
                       href="/services/sesame-trade"
-                      className="py-4">
+                      className="py-4"
+                    >
                       Sesame Trade
+                    </Link>
+                    <Link
+                      onClick={() => {
+                        setNavIsOpen(false);
+                        setMenuIsOpen(true);
+                      }}
+                      href="/services/hard-commodities"
+                      className="py-4"
+                    >
+                      Hard Commodities
                     </Link>
                   </div>
                 ) : (
@@ -375,7 +415,8 @@ const Navbar = () => {
               setNavIsOpen(false);
             }}
             href="/contact-us"
-            className="text-[20px] py-3">
+            className="text-[20px] py-3"
+          >
             Contact Us
           </Link>
           <hr />

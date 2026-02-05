@@ -74,11 +74,11 @@ const page = async ({ params }) => {
   });
   return (
     <section className="pb-5">
-      <div className="bg-slate-100 h-full px-8 phone:px-4 flex flex-col gap-7 items-center  pt-[120px] phone:pt-[100px]">
-        <h1 className="section-big-text w-[60%] phone:w-full phone-s:!text-3xl text-center capitalize">
+      <div className="bg-slate-100 h-full px-8 flex flex-col gap-7 items-center  pt-[120px] phone:pt-[100px]">
+        <h1 className="section-big-text w-[60%] phone:w-full text-center capitalize">
           {blog?.title}
         </h1>
-        <div className="flex flex-wrap gap-5 justify-center items-center phone:gap-4 text-gray-500">
+        <div className="flex flex-wrap gap-5 items-center phone:gap-4 text-gray-500">
           <div className="flex gap-3 items-center">
             <Image
               src={blog?.author.personal_info.profile_img}
@@ -124,12 +124,9 @@ const page = async ({ params }) => {
           ))}
 
         <p className="mt-5 mb-4">Related Tags:</p>
-        <div className="flex gap-4 items-center flex-wrap w-full">
+        <div className="flex gap-4 items-center w-full">
           {blog?.tags.map((tag, index) => (
-            <div
-              className="rounded-full bg-gray-100 px-5 py-3 phone-s:px-4 phone-s:py-2
-             w-fit"
-            >
+            <div className="rounded-full bg-gray-100 px-5 py-3 w-fit">
               {tag}
             </div>
           ))}
