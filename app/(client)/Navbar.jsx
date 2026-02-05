@@ -391,6 +391,16 @@ const Navbar = () => {
                     >
                       Sesame Trade
                     </Link>
+                    <Link
+                      onClick={() => {
+                        setNavIsOpen(false);
+                        setMenuIsOpen(true);
+                      }}
+                      href="/services/hard-commodities"
+                      className="py-4"
+                    >
+                      Hard Commodities
+                    </Link>
                   </div>
                 ) : (
                   <></>
