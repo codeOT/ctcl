@@ -45,10 +45,6 @@ const page = () => {
         />
       </div>
       <Board />
-      <div className="flex items-center w-full gap-5">
-        <h2 className="min-w-fit text-lg">Management Team</h2>
-        <hr className="w-full" />
-      </div>
       <Management />
     </div>
   );

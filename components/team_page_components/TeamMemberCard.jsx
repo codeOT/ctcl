@@ -5,6 +5,11 @@ import { useContext } from "react";
 
 const TeamMemberCard = ({ img, name, job_title, desc }) => {
   const { setEmpModal } = useContext(ClientAppContext);
+  const previewDesc = desc
+    ?.replace(/<[^>]*>/g, " ")
+    ?.replace(/&nbsp;/g, " ")
+    ?.replace(/\s+/g, " ")
+    ?.trim();
 
   return (
     <div
@@ -27,8 +32,8 @@ const TeamMemberCard = ({ img, name, job_title, desc }) => {
               {job_title}
             </p>
           </div>
-          <p className="text-gray-500 text-sm text-jusify font-light line-clamp-6">
-            {desc}
+          <p className="text-gray-500 text-sm text-jusify font-light line-clamp-6 justify-center">
+            {previewDesc}
           </p>
         </div>
       </div>

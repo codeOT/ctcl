@@ -70,9 +70,10 @@ const EmployeeDetailModal = () => {
 
         <hr />
         <div>
-          <p className="overflow-hidden text-sm text-gray-400">
-            {empModal?.desc}
-          </p>
+          <div
+            className="overflow-hidden text-sm text-gray-500 leading-7 text-justify"
+            dangerouslySetInnerHTML={{ __html: empModal?.desc || "" }}
+          />
         </div>
       </div>
     </dialog>

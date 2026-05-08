@@ -1,9 +1,13 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useQuill } from "react-quilljs";
 import "quill/dist/quill.snow.css";
-import { useState } from "react";
 
-const TextEditor = ({ sendData }) => {
+const TextEditor = ({
+  sendData,
+  initialValue = "",
+  placeholder = "Write content here...",
+  className = "",
+}) => {
   const theme = "snow";
 
   const modules = {
@@ -19,15 +23,30 @@ const TextEditor = ({ sendData }) => {
     ],
   };
 
-  const placeholder = "Write blog content here...";
-
   const { quill, quillRef } = useQuill({ theme, modules, placeholder });
-  const [value, setValue] = useState();
-  if (quill) {
-    quill.on("text-change", () => {
-      sendData(quillRef.current.firstChild.innerHTML);
-    });
-  }
-  return <div ref={quillRef} className="h-full" />;
+  const lastValueRef = useRef(null);
+
+  useEffect(() => {
+    if (!quill) return;
+
+    if (initialValue && initialValue !== lastValueRef.current) {
+      quill.clipboard.dangerouslyPasteHTML(initialValue);
+      lastValueRef.current = initialValue;
+    }
+
+    const handleTextChange = () => {
+      const html = quill.root.innerHTML;
+      sendData(html);
+      lastValueRef.current = html;
+    };
+
+    quill.on("text-change", handleTextChange);
+
+    return () => {
+      quill.off("text-change", handleTextChange);
+    };
+  }, [quill, initialValue, sendData]);
+
+  return <div ref={quillRef} className={className || "h-full"} />;
 };
 export default TextEditor;

@@ -125,29 +125,28 @@ const Sidebar = () => {
                   session?.user.user_type != "admin"
                 ) {
                   return null;
-                } else {
-                  return (
-                    <Link
-                      key={index}
-                      href={option.path}
-                      id="dashboard-options"
-                      className="cursor-pointer"
-                      onClick={() => setSidebarIsOpen(false)}
-                    >
-                      <div
-                        key={index}
-                        className={`${
-                          isActive(option.path)
-                            ? "bg-primary bg-opacity-5 text-primary border-r-primary tab-m:py-5 py-3"
-                            : "py-2 tab-m:py-3 opacity-70 hover:opacity-100 border-r-transparent"
-                        } flex gap-2 items-center px-5 cursor-pointer duration-75 border-r-[2px]`}
-                      >
-                        <i className={`fi fi-rr-${option.icon}`}></i>
-                        <p className="leading-none ">{option.title}</p>
-                      </div>
-                    </Link>
-                  );
                 }
+                return (
+                  <Link
+                    key={index}
+                    href={option.path}
+                    id="dashboard-options"
+                    className="cursor-pointer"
+                    onClick={() => setSidebarIsOpen(false)}
+                  >
+                    <div
+                      key={index}
+                      className={`${
+                        isActive(option.path)
+                          ? "bg-primary bg-opacity-5 text-primary border-r-primary tab-m:py-5 py-3"
+                          : "py-2 tab-m:py-3 opacity-70 hover:opacity-100 border-r-transparent"
+                      } flex gap-2 items-center px-5 cursor-pointer duration-75 border-r-[2px]`}
+                    >
+                      <i className={`fi fi-rr-${option.icon}`}></i>
+                      <p className="leading-none ">{option.title}</p>
+                    </div>
+                  </Link>
+                );
               })}
             </div>
           </div>

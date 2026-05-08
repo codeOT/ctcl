@@ -7,19 +7,12 @@ import { UTApi } from "uploadthing/server";
 export async function POST(request) {
   const user = await getToken({
     req: request,
-    secret: process.env.NEXTAUTH_SECRET,
+    secret: process.env.SECRET_ACCESS_KEY,
   });
 
-  if (!user) {
+  if (!user || user.user_type !== "admin") {
     return NextResponse.json(
       { success: false, message: "Access Denied" },
-      { status: 401 }
-    );
-  }
-
-  if (user.user_type !== "admin") {
-    return NextResponse.json(
-      { success: false, message: "Unauthorized" },
       { status: 401 }
     );
   }

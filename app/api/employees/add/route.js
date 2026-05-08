@@ -5,23 +5,12 @@ import { NextResponse } from "next/server";
 import { UTApi } from "uploadthing/server";
 
 export async function POST(request) {
-  // confirm session
   const user = await getToken({
     req: request,
-    secret: process.env.NEXTAUTH_SECRET,
+    secret: process.env.SECRET_ACCESS_KEY,
   });
 
-  if (!user) {
-    console.log("User not in session");
-    return NextResponse.json(
-      { success: false, message: "Access Denied" },
-      { status: 401 }
-    );
-  }
-
-  //confirm admin access
-  if (user.user_type != "admin") {
-    console.log("Unauthorized User Access");
+  if (!user || user.user_type !== "admin") {
     return NextResponse.json(
       { success: false, message: "Access Denied" },
       { status: 401 }
@@ -36,8 +25,10 @@ export async function POST(request) {
   let role = formData.get("role");
   let dept = formData.get("dept");
   let desc = formData.get("desc");
-
-  const descLimit = 400;
+  const descText = String(desc || "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .trim();
 
   if (!name) {
     return NextResponse.json(
@@ -59,11 +50,11 @@ export async function POST(request) {
     );
   }
 
-  if (!desc || desc.length > descLimit) {
+  if (!descText) {
     return NextResponse.json(
       {
         success: false,
-        message: `Employee must have a description under ${descLimit} characters`,
+        message: "Employee must have a description",
       },
       { status: 400 }
     );

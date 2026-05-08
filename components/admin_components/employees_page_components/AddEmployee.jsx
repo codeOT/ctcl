@@ -1,24 +1,45 @@
 "use client";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import axios from "axios";
 import ConfirmDelDialog from "../ConfirmDelDialog";
 import AddImgDropZone from "@components/AddImgDropZone";
 import compressImg from "@utils/compressImg";
+import TextEditor from "@components/admin_components/TextEditor";
 
 const AddEmployee = ({ employeesPage, setEmployeesPage }) => {
   const [imagePreview, setImagePreview] = useState(null);
   const submitBttnRef = useRef(null);
   const confirmDelEmpModalIdName = "confirm-delete-employee-modal";
-  const characterLimit = 400;
-  const [charactersleft, setCharactersLeft] = useState(characterLimit);
   const inputStyle = `input-box px-3 py-2 `;
   const detailsPStyle =
     "capitalize px-3 py-2 border border-transparent line-clamp-2";
-  const handleDescChangeEvent = (e) => {
-    setCharactersLeft(characterLimit - e.target.value.length);
-  };
   const [detailsState, setDetailsState] = useState("view");
+  const [desc, setDesc] = useState("");
+
+  const isRichTextEmpty = (value) => {
+    if (!value) return true;
+    const strippedText = value
+      .replace(/<[^>]*>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .trim();
+    return !strippedText.length;
+  };
+
+  useEffect(() => {
+    if (employeesPage == "add") {
+      setDesc("");
+      setDetailsState("view");
+      return;
+    }
+
+    setDesc(employeesPage[1]?.desc || "");
+    setDetailsState("view");
+  }, [employeesPage]);
+
+  const handleDescChange = useCallback((value) => {
+    setDesc(value);
+  }, []);
   const previewEmployeeImg = (e) => {
     const img = e.target.files[0];
 
@@ -54,19 +75,17 @@ const AddEmployee = ({ employeesPage, setEmployeesPage }) => {
       });
     }
 
-    if (!formData.get("desc") || formData.get("desc").length > characterLimit) {
+    if (isRichTextEmpty(desc)) {
       submitBttnRef.current.disabled = false;
-      return toast.error(
-        `Please write a short description of the employee under ${characterLimit} characters`,
-        {
-          id: "no-employee-desc",
-        }
-      );
+      return toast.error("Please write a short description of the employee", {
+        id: "no-employee-desc",
+      });
     }
     if (!formData.get("dept")) {
       submitBttnRef.current.disabled = false;
       return toast.error("Please name employee", { id: "no-employee-name" });
     }
+    formData.append("desc", desc);
 
     const loadingToast = toast.loading(
       employeesPage != "add" ? "Updating Employee..." : "Adding Employee..."
@@ -140,7 +159,7 @@ const AddEmployee = ({ employeesPage, setEmployeesPage }) => {
       <section className="overflow-y-scroll">
         <form
           onSubmit={addEmployee}
-          className="grid grid-cols-2 tab-m:flex tab-m:flex-col gap-5 w-[90%] mx-auto py-5 "
+          className="grid grid-cols-2 tab-m:flex tab-m:flex-col gap-5 w-[90%] mx-auto py-5 pb-24 "
         >
           <div className="flex w-full">
             <div className="form-field-div">
@@ -233,16 +252,12 @@ const AddEmployee = ({ employeesPage, setEmployeesPage }) => {
               >
                 Description
               </label>
-              <textarea
-                maxLength={characterLimit}
-                name="desc"
-                id="add-employee-form-desc-field"
-                className={`${inputStyle} h-40 resize-none leading-7`}
-                onChange={handleDescChangeEvent}
-              ></textarea>
-              <p className="text-end text-xs text-gray-500">
-                {charactersleft} characters left
-              </p>
+              <TextEditor
+                sendData={handleDescChange}
+                initialValue={desc}
+                placeholder="Write employee description..."
+                className="h-52 rounded-md overflow-hidden border border-gray-200"
+              />
             </div>
 
             <button
@@ -408,27 +423,23 @@ const AddEmployee = ({ employeesPage, setEmployeesPage }) => {
               </label>
               {detailsState == "edit" ? (
                 <div>
-                  <textarea
-                    maxLength={characterLimit}
-                    name="desc"
-                    id="add-employee-form-desc-field"
-                    className={`${inputStyle} h-40 resize-none leading-7`}
-                    defaultValue={employeesPage[1].desc}
-                    onChange={handleDescChangeEvent}
-                  ></textarea>
-                  <p className="text-end text-xs text-gray-500">
-                    {charactersleft} characters left
-                  </p>
+                  <TextEditor
+                    sendData={handleDescChange}
+                    initialValue={desc}
+                    placeholder="Update employee description..."
+                    className="h-52 rounded-md overflow-hidden border border-gray-200"
+                  />
                 </div>
               ) : (
-                <p className="px-3 py-2 overflow-y-scroll border border-transparent">
-                  {employeesPage[1].desc}
-                </p>
+                <div
+                  className="px-3 py-2 overflow-y-scroll border border-transparent text-sm leading-7 text-gray-700"
+                  dangerouslySetInnerHTML={{ __html: employeesPage[1].desc }}
+                />
               )}
             </div>
 
             {detailsState == "edit" && (
-              <div className="flex items-center gap-2 place-self-end ">
+              <div className="sticky bottom-0 z-20 flex items-center justify-end gap-2 w-full bg-white/95 py-3">
                 <button
                   onClick={openConfirmDelModal}
                   type="button"
