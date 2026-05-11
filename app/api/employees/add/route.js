@@ -93,6 +93,11 @@ export async function POST(request) {
       //assigning image data
       img = utRes[0].data.url;
       const key = utRes[0].data.key;
+      const highestOrderedEmployee = await employeeModel
+        .findOne({ dept })
+        .sort({ order: -1 })
+        .select("order");
+      const nextOrder = (highestOrderedEmployee?.order ?? -1) + 1;
 
       //saving employee
       const employee = new employeeModel({
@@ -102,6 +107,7 @@ export async function POST(request) {
         role,
         desc,
         dept,
+        order: nextOrder,
       });
 
       await employee.save();

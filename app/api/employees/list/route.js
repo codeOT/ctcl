@@ -9,7 +9,9 @@ export async function POST(request) {
   try {
     await connectDB();
 
-    const employees = await employeeModel.find({ dept });
+    const employees = await employeeModel
+      .find({ dept })
+      .sort({ order: 1, createdAt: 1 });
 
     return NextResponse.json(
       {
