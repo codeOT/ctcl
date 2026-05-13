@@ -2,7 +2,8 @@
 import { motion } from "framer-motion";
 
 const READY_TO_EAT_URL =
-  process.env.NEXT_PUBLIC_READY_TO_EAT_URL ?? "https://readytoeat.cardinaltorch.com";
+  process.env.NEXT_PUBLIC_READY_TO_EAT_URL ??
+  "https://readytoeat.cardinaltorch.com";
 
 const Hero = () => {
   const container = (delay) => ({
