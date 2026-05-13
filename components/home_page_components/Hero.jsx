@@ -35,7 +35,7 @@ const Hero = () => {
           </motion.h1>
         </div>
 
-        <motion.div
+        {/* <motion.div
           variants={container(1)}
           initial="hidden"
           animate="visible"
@@ -66,7 +66,7 @@ const Hero = () => {
               <i className="fi fi-rr-arrow-small-right text-lg leading-none" />
             </span>
           </a>
-        </motion.div>
+        </motion.div> */}
       </div>
       <div className="absolute bottom-0 left-0 bg-gradient-to-t from-[#00000050] to-transparent w-full h-[50%] z-0"></div>
     </motion.div>
