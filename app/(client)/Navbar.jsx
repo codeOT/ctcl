@@ -240,7 +240,7 @@ const Navbar = () => {
                           href="/services/sesame-trade"
                           className="hover:bg-gray-100 p-3 duration-75"
                         >
-                          Sesame Trade
+                          Soft Commodities
                         </Link>
                         <hr className="mx-1" />
                         <Link
