@@ -63,8 +63,18 @@ const Gallery_pics = () => {
   }, []);
 
   return (
-    <section className="px-16 tab-s:px-[5vw] py-[5vw]">
-      <div className="relative">
+    <section className="bg-[#eef4ea] px-[5vw] py-14 phone:py-10">
+      <div className="mx-auto mb-10 max-w-7xl text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
+          Gallery
+        </p>
+        <h2 className="section-header mt-3 text-[#0f3d2e]">Life at Cardinal Torch</h2>
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-600">
+          A glimpse into our operations, partnerships, and the communities we
+          serve across the commodity value chain.
+        </p>
+      </div>
+      <div className="relative mx-auto max-w-7xl">
         <Swiper
           slidesPerView={screenWidth < 828 ? "1.5" : "2.5"}
           spaceBetween={15}

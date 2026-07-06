@@ -1,40 +1,35 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
 import { assets } from "@assets/assets";
+import { motion } from "framer-motion";
 import Image from "next/image";
+import { useState, useEffect, useRef } from "react";
 
 const slides = [
   {
-    img: assets.product1,
+    img: assets.salted,
     bg: "bg-[#ff6868]",
     text: "text-[#ffffff]",
     dots: "bg-[#ffffff]",
   },
   {
-    img: assets.product2,
+    img: assets.coconut,
     bg: "bg-[#e5cba2]",
     text: "text-[#000000]",
     dots: "bg-[#000000]",
   },
   {
-    img: assets.product3,
+    img: assets.caramel,
     bg: "bg-[#ffde7a]",
     text: "text-[#ffffff]",
     dots: "bg-[#ffffff]",
   },
   {
-    img: assets.product4,
+    img: assets.pepper,
     bg: "bg-[#e5bb43]",
     text: "text-[#000000]",
     dots: "bg-[#000000]",
   },
-  {
-    img: assets.product5,
-    bg: "bg-gray-50",
-    text: "text-[#000000]",
-    dots: "bg-[#000000]",
-  },
+ 
 ];
 
 const Header = () => {
@@ -71,7 +66,7 @@ const Header = () => {
             transition={{ duration: 0.5, delay: 1.3 }}
             className="small-section-title"
           >
-            Coming soon
+            Explore
           </motion.p>
           <motion.h1
             whileInView={{ opacity: 1, x: 0 }}

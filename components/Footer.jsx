@@ -73,7 +73,7 @@ const Footer = () => {
             subscribe to stay updated
           </p>
 
-          <div className="flex mt-5 bg-white">
+          <div className="flex mt-5 w-full flex-col bg-white phone:flex-col sm:flex-row">
             <input
               type="email"
               name="email"

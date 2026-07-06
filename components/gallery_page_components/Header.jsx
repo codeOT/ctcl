@@ -16,7 +16,7 @@ const Header = () => {
         viewport={{ once: true }}
         initial={{ opacity: 0, x: 100 }}
         transition={{ duration: 0.5, delay: 0 }}
-        className="text-6xl font-medium mt-2"
+        className="page-header-title mt-2"
       >
         Gallery
       </motion.h1>

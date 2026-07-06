@@ -1,11 +1,13 @@
+import ServicesHero from "@components/service_page_components/ServicesHero";
+import ValueChain from "@components/service_page_components/ValueChain";
+import ServicesGrid from "@components/service_page_components/ServicesGrid";
+import ProductsExplore from "@components/service_page_components/ProductsExplore";
 import Cooperative from "@components/service_components/Cooperative";
-import Header from "@components/service_components/Header";
-import Product from "@components/service_components/Product";
 
 export const metadata = {
-  title: "Products &amp; Services",
+  title: "Products & Services",
   description:
-    "Cardinal Torch is strong player in global Cocoa trade, shipping up to 200MT of cocoa products to overseas buyers monthly",
+    "Cardinal Torch provides commodity services across processing, supply, plantation, storage, and import/export operations.",
   openGraph: {
     url: "https://www.cardinaltorch.com/services",
     type: "website",
@@ -26,12 +28,15 @@ export const metadata = {
 
 const page = () => {
   return (
-    <section className="relative w-full h-full overflow-hidden">
-      <div className="bg-white px-[10vw] py-[20px] flex flex-col gap-[5vw] phone:px-[5vw] w-full">
-        <Header />
-        <hr />
-        <Product />
+    <section className="relative overflow-hidden bg-[#f5f5f1]">
+      <ServicesHero />
+
+      <div className="mx-auto max-w-7xl space-y-20 px-[5vw] py-16 phone:space-y-14 phone:py-10">
+        <ValueChain />
+        <ServicesGrid />
+        <ProductsExplore />
       </div>
+
       <Cooperative />
     </section>
   );

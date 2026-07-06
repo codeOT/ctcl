@@ -1,73 +1,95 @@
 "use client";
-import { assets } from "@assets/assets";
-import { motion } from "framer-motion";
+
 import Image from "next/image";
+import { motion } from "framer-motion";
+import { assets } from "@assets/assets";
+import {
+  cardReveal,
+  lineGrow,
+  revealUp,
+  staggerContainer,
+  viewportOnce,
+} from "@utils/homeAnimations";
+
+const stakeholders = [
+  {
+    title: "Farmers",
+    desc: "Improved standard of living through better output, fair compensation, and long-term sourcing partnerships.",
+  },
+  {
+    title: "Local Communities",
+    desc: "Direct and indirect employment opportunities, plus corporate social responsibility in our areas of operation.",
+  },
+  {
+    title: "Investors",
+    desc: "Profitable returns for stakeholders and a business model designed to deliver measurable social and economic impact.",
+  },
+];
 
 const Network = () => {
   return (
-    <section className="relative">
-      <div className="flex justify-between tab:block gap-14">
-        <motion.div
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          initial={{ opacity: 0, x: -100 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="w-[70%] phone:w-[100%]"
-        >
-          <div className="pb-3">
-            <h2 className="section-big-text">
-              "We have a strong network of partners within and outside the
-              continent"
-            </h2>
-          </div>
+    <section className="relative overflow-hidden rounded-3xl bg-[#0f3d2e] px-8 py-12 phone:px-5 phone:py-8">
+      <Image
+        src={assets.cocoa_bg_illustration}
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute -right-12 top-8 h-44 w-64 select-none opacity-20"
+      />
 
-          <p className="body-text">
-            We leverage ethical local collaborations to meet the increasing
-            demand for Africa-sourced agricultural commodities in the global
-            market. Our services cover the entire commodity value chains,
-            including sourcing, processing, local supplies, and exports.
+      <div className="relative z-[1] grid grid-cols-2 items-start gap-12 tab-m:grid-cols-1 tab-m:gap-8">
+        <motion.div
+          variants={revealUp(0.05)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary/90">
+            Our Network
+          </p>
+          <blockquote className="mt-4 text-2xl font-bold leading-snug text-white phone:text-xl">
+            &ldquo;We have a strong network of partners within and outside the
+            continent.&rdquo;
+          </blockquote>
+          <motion.div
+            variants={lineGrow(0.12)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="mt-5 h-1 w-16 origin-left bg-secondary"
+          />
+          <p className="mt-5 text-sm leading-7 text-white/80">
+            We leverage ethical local collaborations to meet the increasing demand
+            for Africa-sourced agricultural commodities in the global market. Our
+            services cover the entire commodity value chain — sourcing,
+            processing, local supplies, and exports.
           </p>
         </motion.div>
 
         <motion.div
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          initial={{ opacity: 0, x: -100 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="w-[80%] m-auto"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="flex flex-col gap-4"
         >
-          <div className=" grid grid-cols-2 phone:grid-cols-1  gap-5 tab:mt-12 ">
-            <div className="w-full flex flex-col gap-2">
-              <h3 className="text-1xl text-primary">FARMERS</h3>
-              <p className="body-text">
-                Improved Standard of living for farmers by encouraging better
-                output and adequate compensation.
+          {stakeholders.map((item, index) => (
+            <motion.div
+              key={item.title}
+              variants={cardReveal(index * 0.08)}
+              whileHover={{ x: 6 }}
+              transition={{ type: "spring", stiffness: 300, damping: 22 }}
+              className="rounded-xl border border-white/10 bg-white/5 px-6 py-5 backdrop-blur-sm phone:px-4"
+            >
+              <h3 className="text-sm font-bold uppercase tracking-wider text-secondary">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-white/85">
+                {item.desc}
               </p>
-            </div>
-            <div className="w-full flex flex-col gap-2">
-              <h3 className="text-1xl text-primary ">LOCAL COMMUNITIES</h3>
-              <p className="body-text">
-                Direct and Indirect employment opportunities created for
-                residents in our communities of operation and corporate social
-                responsibility.
-              </p>
-            </div>
-            <div className=" w-full flex flex-col gap-2">
-              <h3 className=" text-1xl text-primary ">INVESTORS</h3>
-              <p className="body-text">
-                Profitable returns for stakeholders in our business and beyond
-                that, we have created a business that delivers impact.
-              </p>
-            </div>
-          </div>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
-      <Image
-        src={assets.cocoa_bg_illustration}
-        className=" absolute w-64 h-44 -right-48 top-48 opacity-40 select-none"
-        alt=""
-        priority={true}
-      />
     </section>
   );
 };

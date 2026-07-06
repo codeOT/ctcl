@@ -73,7 +73,7 @@ const page = async ({ params }) => {
     day: "numeric",
   });
   return (
-    <section className="pb-5">
+    <section className="pb-5 pt-24 phone:pt-20">
       <div className="bg-slate-100 h-full px-8 flex flex-col gap-7 items-center  pt-[120px] phone:pt-[100px]">
         <h1 className="section-big-text w-[60%] phone:w-full text-center capitalize">
           {blog?.title}

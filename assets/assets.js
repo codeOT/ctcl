@@ -46,6 +46,33 @@ import hand_img from "./hand.jpg";
 import seseme_bag_img from "./seseme-bag.png";
 import hc from "./hc.png";
 import hc2 from "./hc2.jpg";
+import caramel from "./caramel main.png"
+import coconut from "./cc.jpg"
+import salted from "./main.jpg"
+import pepper from "./pepper main.png"
+import cp from "./cp.jpg"
+import sourcing from "./sourcing.jpg"
+import truck from "./truck.jpg"
+import ct from "./ct.JPG"
+import dubai from "./dubai.jpg"
+import energy from "./energy.jpg"
+import herocash from "./herocashh.jpeg"
+import ie from "./ie.jpg"
+import jutebags from "./jutebags.jpg"
+import plantation from "./plantation.jpg"
+import shake from "./shake.jpg"
+import farmer from "./farmer.jpg"
+import abimbola from "./Abimbola Olurin.jpeg"
+import bamitale from "./Akindele Bamitale.jpeg"
+import david from "./David Olurin.jpeg"
+import dipo from "./Dipo.jpeg"
+import professor from "./Professor.jpeg"
+import alhaji from "./Alhaji.jpeg"
+import pay from "./pay.png"
+import industry from "./industry.jpg"
+import pasta from "./pasta.png"
+
+
 
 
 
@@ -54,6 +81,11 @@ import product2 from "./pro2.png";
 import product3 from "./pro3.png";
 import product4 from "./pro4.png";
 import product5 from "./pro5.png";
+import carbonated_drinks_img from "./Cardinal Treats Carbonated Drinks.jpg.jpeg";
+import ctcashews from "./Cardinal Treats Cashew Kernels.jpg.jpeg";
+import ctrice from "./Cardinal Treats Rice.jpg.jpeg";
+import ctoil from "./ct oil.png";
+import agrohack from "./agrohack.jpg";
 
 export const url = " http://cardinaltorch.com";
 
@@ -107,8 +139,36 @@ export const assets = {
   trade_seseme_img,
   hand_img,
   seseme_bag_img,
-  
-
+  caramel,
+  coconut,
+  salted,
+  pepper,
+  cp,
+  sourcing,
+  truck,
+  ct,
+  dubai,
+  energy,
+  herocash,
+  carbonated_drinks_img,
+  ctcashews,
+  ctrice,
+  ctoil,
+  ie,
+  jutebags,
+  plantation,
+  shake,
+  farmer,
+  abimbola,
+  bamitale,
+  david, 
+  dipo,
+  professor,
+  alhaji,
+  pay,
+  industry,
+  agrohack,
+  pasta,
   default_profile_img:
     "https://utfs.io/f/7wGKpe9yAmvsyZSYh6xikucFQWzwOeSRqNth9YvdAK53b84V",
 };

@@ -1,428 +1,433 @@
 "use client";
-import { easeInOut, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { assets } from "@assets/assets";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 
+const navItems = [
+  { name: "Home", path: "/" },
+    {
+    name: "About Us",
+    path: "/about-us",
+    dropdown: [
+      { name: "Our Story", path: "/about-us/our-story" },
+      { name: "Our Team", path: "/about-us/team" },
+      { name: "Our Gallery", path: "/about-us/gallery" },
+    ],
+  },
+  {
+    name: "Products & Services",
+    path: "/services",
+    dropdown: [
+      { name: "Service", path: "/services" },
+      { name: "Soft Commodities", path: "/services/sesame-trade" },
+      { name: "Hard Commodities", path: "/services/hard-commodities" },
+    ],
+  },
+
+  { name: "Media", path: "/blogs" },
+  { name: "ESG", path: "/about-us/esg" },
+  { name: "Subsidiaries", path: "/about-us/subsidiary" },
+  { name: "FMCG", path: "/fmcg" },
+];
+
+const lightNavPaths = [
+  "/services",
+  "/about-us",
+  "/blogs",
+  "/fmcg",
+  "/contact-us",
+  "/privacy-policy",
+  "/cookie-policy",
+];
+
+const NavLink = ({ href, external, children, className, onClick }) => {
+  if (external) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClick}
+        className={className}
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} onClick={onClick} className={className}>
+      {children}
+    </Link>
+  );
+};
+
 const Navbar = () => {
   const pathname = usePathname();
   const [navIsOpen, setNavIsOpen] = useState(false);
-  const [aboutMenuIsOpen, setAboutMenuIsOpen] = useState(true);
-  const [serviceMenuOpen, setServiceMenuOpen] = useState(true);
-  const [navbarShadow, setNavbarShadow] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
+  const [mobileOpenMenus, setMobileOpenMenus] = useState({});
+  const [scrolled, setScrolled] = useState(false);
 
-  const [servicePage, setServicePage] = useState(true);
+  const isInnerPage = lightNavPaths.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`)
+  );
+  const solidNav = scrolled || isInnerPage;
 
-  const linkStyles = `${
-    navbarShadow || servicePage ? "text-black" : "text-white"
-  } cursor-pointer`;
-
-  useEffect(() => {
+  const getActiveNavName = () => {
+    if (pathname === "/") return "Home";
+    if (pathname.startsWith("/about-us/subsidiary")) return "Subsidiaries";
+    if (pathname.startsWith("/about-us/esg")) return "ESG";
+    if (
+      pathname === "/about-us" ||
+      pathname.startsWith("/about-us/our-story") ||
+      pathname.startsWith("/about-us/team") ||
+      pathname.startsWith("/about-us/gallery")
+    ) {
+      return "About Us";
+    }
     if (
       pathname === "/services" ||
-      pathname.startsWith("/blogs") ||
-      pathname === "/about-us/team" ||
-      pathname === "/contact-us" ||
-      pathname === "/about-us/gallery" ||
-      pathname === "/privacy-policy" ||
-      pathname === "/cookie-policy" 
+      pathname.startsWith("/services/sesame-trade") ||
+      pathname.startsWith("/services/hard-commodities")
     ) {
-      return setServicePage(true);
+      return "Products & Services";
     }
-    setServicePage(false);
-  });
-
-  const navlinks = [
-    {
-      name: "Home",
-      path: "/",
-    },
-    {
-      name: "About Us",
-      path: "/about-us",
-    },
-    {
-      name: "Services",
-      path: "/services",
-    },
-    {
-      name: "Blogs",
-      path: "/blogs",
-    },
-  ];
-
-  const container = {
-    show: {
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const item = {
-    hidden: {
-      scale: 0,
-      opacity: 0,
-    },
-    show: {
-      scale: 1,
-      opacity: 1,
-      ease: easeInOut,
-      transition: {
-        duration: 0.2,
-      },
-    },
-  };
-
-  const isActive = (path) => {
-    if (path == "/") {
-      return pathname === "/";
+    if (pathname === "/blogs" || pathname.startsWith("/blogs/")) {
+      return "Media";
     }
-
-    return pathname.startsWith(path);
+    if (pathname.startsWith("/fmcg")) return "FMCG";
+    return null;
   };
+
+  const activeNavName = getActiveNavName();
+
+  const isItemActive = (navItem) => activeNavName === navItem.name;
 
   useEffect(() => {
-    const shadowTrigger = () => {
-      if (window.scrollY > 0) {
-        setNavbarShadow(true);
-      } else {
-        setNavbarShadow(false);
-      }
-    };
-    window.addEventListener("scroll", shadowTrigger);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = navIsOpen ? "hidden" : "";
     return () => {
-      window.removeEventListener("scroll", shadowTrigger);
+      document.body.style.overflow = "";
     };
-  });
+  }, [navIsOpen]);
+
+  const closeMenus = () => {
+    setOpenMenu(null);
+    setNavIsOpen(false);
+    setMobileOpenMenus({});
+  };
+
+  const toggleMobileMenu = (name) => {
+    setMobileOpenMenus((prev) => ({ ...prev, [name]: !prev[name] }));
+  };
+
+  const renderDropdownPanel = (navItem) => {
+    const isMega = navItem.mega;
+
+    if (isMega) {
+      return (
+        <div className="grid w-[520px] grid-cols-2 gap-0 p-2">
+          {navItem.dropdown.map((group) => (
+            <div
+              key={group.name}
+              className="rounded-xl bg-[#f5f5f1] p-4"
+            >
+              <NavLink
+                href={group.path}
+                onClick={closeMenus}
+                className="mb-3 block text-xs font-bold uppercase tracking-widest text-[#0f3d2e]"
+              >
+                {group.name}
+              </NavLink>
+              <ul className="space-y-1">
+                {group.children.map((child) => (
+                  <li key={child.name}>
+                    <NavLink
+                      href={child.path}
+                      onClick={closeMenus}
+                      className="block rounded-lg px-3 py-2 text-sm capitalize text-slate-700 transition hover:bg-white hover:text-primary"
+                    >
+                      {child.name}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    return (
+      <ul className="min-w-[220px] py-2">
+        {navItem.dropdown.map((entry) => (
+          <li key={entry.name}>
+            <NavLink
+              href={entry.path}
+              external={entry.external}
+              onClick={closeMenus}
+              className="flex items-center justify-between px-4 py-3 text-sm capitalize text-slate-700 transition hover:bg-[#f5f5f1] hover:text-[#0f3d2e]"
+            >
+              {entry.name}
+              {entry.external && (
+                <i className="fi fi-rr-arrow-up-right text-xs opacity-50" />
+              )}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    );
+  };
 
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      animate="show"
-      className={`${
-        navbarShadow ? "border-b  bg-white" : " bg-transparent"
-      } flex fixed w-full top-0 z-50 tab-s:py-4 tab-s:px-[5vw]  justify-between px-[3vw] items-center duration-75 text-xs`}
-    >
-      <Link href="/">
-        <motion.div variants={item}>
-          <Image
-            src={
-              navbarShadow || servicePage
-                ? assets.logo_black
-                : assets.logo_white
-            }
-            alt="Cardinal Torch Logo"
-            className={`${
-              navbarShadow ? "mt-0" : "mt-3"
-            } h-[26px] w-auto duration-75 select-none`}
-            priority={true}
-          />
-        </motion.div>
-      </Link>
-
-      <div className="tab-s:hidden flex gap-7">
-        <ul className="flex items-center min-h-full ">
-          {navlinks.map((link, index) => {
-            let setMenuIsOpen;
-            let menuIsOpen;
-            if (link.path === "/about-us") {
-              menuIsOpen = aboutMenuIsOpen;
-              setMenuIsOpen = setAboutMenuIsOpen;
-            }
-            if (link.path === "/services") {
-              menuIsOpen = serviceMenuOpen;
-              setMenuIsOpen = setServiceMenuOpen;
-            }
-            return (
-              <Link
-                key={index}
-                onMouseEnter={
-                  link.path === "/about-us" || link.path === "/services"
-                    ? () => setMenuIsOpen(false)
-                    : () => {}
-                }
-                onMouseLeave={
-                  link.path == "/about-us" || link.path === "/services"
-                    ? () => setMenuIsOpen(true)
-                    : () => {}
-                }
-                href={link.path}
-                onClick={() => setMenuIsOpen(true)}
-                className={`${
-                  navbarShadow || servicePage
-                    ? "hover:bg-gray-50"
-                    : "hover:bg-gray-50 hover:bg-opacity-15"
-                } relative h-full duration-75`}
-              >
-                <motion.div
-                  variants={item}
-                  whileTap={{ scale: 0.9 }}
-                  className=" h-full flex flex-col"
-                >
-                  <div
-                    className={`${
-                      isActive(link.path)
-                        ? `text-primary ${linkStyles} `
-                        : `${linkStyles}`
-                    } ${
-                      navbarShadow ? "mt-0" : "mt-3"
-                    } h-full flex items-center gap-2 duration-75  px-3`}
-                  >
-                    <p>{link.name}</p>
-                    {(link.path === "/about-us" ||
-                      link.path === "/services") && (
-                      <i
-                        className={` fi fi-br-angle-down  text-[8px] ${
-                          !menuIsOpen ? "-rotate-180 mt-0 " : "rotate-0 mt-1"
-                        } duration-75`}
-                      ></i>
-                    )}
-                  </div>
-                  {isActive(link.path) ? (
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: "100%" }}
-                      className={`h-[2px] w-full ${
-                        navbarShadow || servicePage ? "bg-primary" : "bg-white"
-                      }`}
-                    ></motion.div>
-                  ) : (
-                    <div className="h-[2px] w-full bg-transparent"></div>
-                  )}
-
-                  {link.path === "/about-us" ? (
-                    <div
-                      className={`${
-                        menuIsOpen ? "h-0 p-0 my-0 hidden" : "h-fit border"
-                      } absolute ${
-                        navbarShadow ? "top-[64px]" : "top-[52px]"
-                      } left-[50%] w-[125px] -translate-x-[50%] bg-white  overflow-hidden transition-all duration-75`}
-                    >
-                      <div className="flex flex-col  gap-1 py-1">
-                        <Link
-                          onClick={() => setMenuIsOpen(true)}
-                          href="/about-us/team"
-                          className="hover:bg-gray-100 p-3 duration-75"
-                        >
-                          Our Team
-                        </Link>
-
-                        <hr className="mx-1" />
-                        <Link
-                          onClick={() => setMenuIsOpen(true)}
-                          href="/about-us/gallery"
-                          className="hover:bg-gray-100 p-3 duration-75"
-                        >
-                          Our Gallery
-                        </Link>
-                      </div>
-                    </div>
-                  ) : (
-                    <></>
-                  )}
-
-                  {link.path === "/services" ? (
-                    <div
-                      className={`${
-                        menuIsOpen ? "h-0 p-0 my-0 hidden" : "h-fit border"
-                      } absolute ${
-                        navbarShadow ? "top-[64px]" : "top-[52px]"
-                      } left-[50%] w-[125px] -translate-x-[50%] bg-white  overflow-hidden transition-all duration-75`}
-                    >
-                      <div className="flex flex-col  gap-1 py-1">
-                        <Link
-                          onClick={() => setMenuIsOpen(true)}
-                          href="/services/sesame-trade"
-                          className="hover:bg-gray-100 p-3 duration-75"
-                        >
-                          Soft Commodities
-                        </Link>
-                        <hr className="mx-1" />
-                        <Link
-                          onClick={() => setMenuIsOpen(true)}
-                          href="/services/hard-commodities"
-                          className="hover:bg-gray-100 p-3 duration-75"
-                        >
-                          Hard Commodities
-                        </Link>
-                      </div>
-                    </div>
-                  ) : (
-                    <></>
-                  )}
-                </motion.div>
-              </Link>
-            );
-          })}
-        </ul>
-
-        <Link href="/contact-us" className="tab-s:hidden">
-          <motion.button
-            variants={item}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.9 }}
-            className={`${
-              navbarShadow ? "mb-3" : "mb-0"
-            } mt-3 bg-primary hover:bg-secondary text-white px-5 py-3 rounded-full duration-100`}
-          >
-            Contact Us
-          </motion.button>
-        </Link>
-      </div>
-      <div
-        onClick={() => {
-          setNavIsOpen(true);
-        }}
-        className=" hidden tab-s:block rounded-md bg-transparent p-2 hover:bg-gray-50 hover:bg-opacity-15 duration-75 cursor-pointer"
+    <>
+      <header
+        className={`fixed top-0 z-50 w-full transition-all duration-300 ${
+          solidNav
+            ? "border-b border-black/5 bg-white/95 shadow-[0_4px_24px_rgba(0,0,0,0.06)] backdrop-blur-md"
+            : "bg-transparent"
+        }`}
       >
-        <i
-          className={`${
-            navbarShadow || servicePage ? "text-black" : "text-white"
-          } fi fi-rr-menu-burger text-lg`}
-        ></i>
-      </div>
-
-      <div
-        id="sidebar-navigation"
-        className={`${
-          navIsOpen ? "right-0" : "right-[-100vw]"
-        } hidden tab-s:block absolute bg-white h-[100vh] p-[20px] duration-[0.5s] w-[200px] z-50 top-0 shadow-[35px_0px_60px_-15px_rgba(0,0,0,70)]`}
-      >
-        <div
-          onClick={() => {
-            setNavIsOpen(false);
-            setAboutMenuIsOpen(true);
-          }}
-          className="w-fit pr-3 py-3 aspect-square mt-2 mb-14 rounded-md active:scale-90"
-        >
-          <i className="fi fi-rr-cross text-lg "></i>
-        </div>
-        <ul className="flex flex-col gap-1">
-          {navlinks.map((link, index) => {
-            let setMenuIsOpen;
-            let menuIsOpen;
-            if (link.path === "/about-us") {
-              menuIsOpen = aboutMenuIsOpen;
-              setMenuIsOpen = setAboutMenuIsOpen;
-            }
-            if (link.path === "/services") {
-              menuIsOpen = serviceMenuOpen;
-              setMenuIsOpen = setServiceMenuOpen;
-            }
-            return (
-              <div key={index}>
-                <div className="flex justify-between ">
-                  <Link
-                    href={link.path}
-                    onClick={() => {
-                      setNavIsOpen(false);
-                      setAboutMenuIsOpen(true);
-                      setServiceMenuOpen(true);
-                    }}
-                    className="text-[20px] py-3 w-full h-full"
-                  >
-                    {link.name}
-                  </Link>
-                  {(link.path === "/about-us" || link.path === "/services") && (
-                    <div
-                      onClick={() => setMenuIsOpen((prev) => !prev)}
-                      className="mr-2 hover:bg-gray-50 px-3 rounded-md flex items-center justify-center"
-                    >
-                      <i
-                        className={`fi fi-rr-angle-down ${
-                          !menuIsOpen ? "-rotate-180" : "rotate-0"
-                        } duration-75 cursor-pointer`}
-                      ></i>
-                    </div>
-                  )}
-                </div>
-                {link.path === "/about-us" ? (
-                  <div
-                    className={`${
-                      aboutMenuIsOpen
-                        ? "gap-0 h-0 p-0 my-0"
-                        : "gap-1 h-fit my-1"
-                    } flex flex-col  w-full text-[18px] overflow-hidden duration-75`}
-                  >
-                    <Link
-                      onClick={() => {
-                        setNavIsOpen(false);
-                        setAboutMenuIsOpen(true);
-                      }}
-                      href="/about-us/team"
-                      className="py-4 "
-                    >
-                      Our Team
-                    </Link>
-                    <hr />
-                    <Link
-                      onClick={() => {
-                        setNavIsOpen(false);
-                        setAboutMenuIsOpen(true);
-                      }}
-                      href="/about-us/gallery"
-                      className="py-4"
-                    >
-                      Our Gallery
-                    </Link>
-                  </div>
-                ) : (
-                  <></>
-                )}
-
-                {link.path === "/services" ? (
-                  <div
-                    className={`${
-                      menuIsOpen ? "gap-0 h-0 p-0 my-0" : "gap-1 h-fit my-1"
-                    } flex flex-col w-full text-[18px] overflow-hidden duration-75`}
-                  >
-                    <Link
-                      onClick={() => {
-                        setNavIsOpen(false);
-                        setMenuIsOpen(true);
-                      }}
-                      href="/services/sesame-trade"
-                      className="py-4"
-                    >
-                      Sesame Trade
-                    </Link>
-                    <Link
-                      onClick={() => {
-                        setNavIsOpen(false);
-                        setMenuIsOpen(true);
-                      }}
-                      href="/services/hard-commodities"
-                      className="py-4"
-                    >
-                      Hard Commodities
-                    </Link>
-                  </div>
-                ) : (
-                  <></>
-                )}
-
-                <hr className="mt-1" />
-              </div>
-            );
-          })}
-          <Link
-            onClick={() => {
-              setNavIsOpen(false);
-            }}
-            href="/contact-us"
-            className="text-[20px] py-3"
-          >
-            Contact Us
+        <div className="mx-auto flex h-[76px] max-w-[80rem] items-center justify-between gap-3 px-3 lg:px-5 tab-s:px-[4vw]">
+          <Link href="/" onClick={closeMenus} className="relative z-10 shrink-0">
+            <Image
+              src={solidNav ? assets.logo_black : assets.logo_white}
+              alt="Cardinal Torch"
+              className="h-[48px] w-auto select-none transition-opacity duration-300 phone:h-9"
+              priority
+            />
           </Link>
-          <hr />
-        </ul>
-      </div>
-    </motion.div>
+
+          <nav className="min-w-0 flex-1 tab-s:hidden">
+            <ul className="flex flex-nowrap items-center justify-center gap-0.5">
+              {navItems.map((navItem) => {
+                const active = isItemActive(navItem);
+                const hasDropdown = Boolean(navItem.dropdown?.length);
+                const isOpen = openMenu === navItem.name;
+
+                return (
+                  <li
+                    key={navItem.name}
+                    className="relative"
+                    onMouseEnter={() => hasDropdown && setOpenMenu(navItem.name)}
+                    onMouseLeave={() => hasDropdown && setOpenMenu(null)}
+                  >
+                    <NavLink
+                      href={navItem.path}
+                      className={`group flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium leading-none transition duration-200 ${
+                        active
+                          ? solidNav
+                            ? "bg-primary/10 text-primary"
+                            : "bg-white/15 text-white"
+                          : solidNav
+                            ? "text-slate-800 hover:bg-slate-100"
+                            : "text-white hover:bg-white/10"
+                      }`}
+                    >
+                      {navItem.name}
+                      {hasDropdown && (
+                        <i
+                          className={`fi fi-rr-angle-small-down text-xs transition duration-200 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      )}
+                    </NavLink>
+
+                    <AnimatePresence>
+                      {hasDropdown && isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                          transition={{ duration: 0.18 }}
+                          className="absolute left-1/2 top-[calc(100%+8px)] z-50 -translate-x-1/2"
+                        >
+                          <div className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.12)]">
+                            {renderDropdownPanel(navItem)}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <Link href="/contact-us" className="tab-s:hidden">
+              <motion.span
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition duration-200 ${
+                  solidNav
+                    ? "bg-[#0f3d2e] text-white hover:bg-primary"
+                    : "bg-white text-[#0f3d2e] hover:bg-secondary hover:text-[#0f3d2e]"
+                }`}
+              >
+                Contact Us
+                <i className="fi fi-rr-arrow-small-right text-sm" />
+              </motion.span>
+            </Link>
+
+            <button
+              type="button"
+              aria-label="Open menu"
+              onClick={() => setNavIsOpen(true)}
+              className={`tab-s:flex hidden h-10 w-10 items-center justify-center rounded-full transition ${
+                solidNav
+                  ? "bg-slate-100 text-slate-800 hover:bg-slate-200"
+                  : "bg-white/15 text-white hover:bg-white/25"
+              }`}
+            >
+              <i className="fi fi-rr-menu-burger text-lg" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {navIsOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closeMenus}
+              className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm tab-s:block hidden"
+            />
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 320, damping: 32 }}
+              className="fixed right-0 top-0 z-[70] hidden h-full w-[min(100vw,360px)] overflow-y-auto bg-[#0f3d2e] px-6 py-8 text-white tab-s:block"
+            >
+              <div className="mb-10 flex items-center justify-between">
+                <Image
+                  src={assets.logo_white}
+                  alt="Cardinal Torch"
+                  className="h-9 w-auto"
+                />
+                <button
+                  type="button"
+                  aria-label="Close menu"
+                  onClick={closeMenus}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"
+                >
+                  <i className="fi fi-rr-cross text-lg" />
+                </button>
+              </div>
+
+              <ul className="space-y-1">
+                {navItems.map((navItem) => {
+                  const hasDropdown = Boolean(navItem.dropdown?.length);
+                  const mobileOpen = mobileOpenMenus[navItem.name];
+
+                  return (
+                    <li key={navItem.name}>
+                      <div className="flex items-center justify-between">
+                        <NavLink
+                          href={navItem.path}
+                          onClick={closeMenus}
+                          className="block py-3 text-lg font-medium"
+                        >
+                          {navItem.name}
+                        </NavLink>
+                        {hasDropdown && (
+                          <button
+                            type="button"
+                            onClick={() => toggleMobileMenu(navItem.name)}
+                            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10"
+                          >
+                            <i
+                              className={`fi fi-rr-angle-small-down transition ${
+                                mobileOpen ? "rotate-180" : ""
+                              }`}
+                            />
+                          </button>
+                        )}
+                      </div>
+
+                      {hasDropdown && (
+                        <motion.div
+                          initial={false}
+                          animate={{
+                            height: mobileOpen ? "auto" : 0,
+                            opacity: mobileOpen ? 1 : 0,
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <div className="border-l border-white/20 pb-3 pl-4">
+                            {navItem.dropdown.map((entry) =>
+                              entry.children ? (
+                                <div key={entry.name} className="pt-2">
+                                  <NavLink
+                                    href={entry.path}
+                                    onClick={closeMenus}
+                                    className="block py-2 text-xs font-bold uppercase tracking-widest text-secondary"
+                                  >
+                                    {entry.name}
+                                  </NavLink>
+                                  {entry.children.map((child) => (
+                                    <NavLink
+                                      key={child.name}
+                                      href={child.path}
+                                      onClick={closeMenus}
+                                      className="block py-2 text-sm capitalize text-white/85"
+                                    >
+                                      {child.name}
+                                    </NavLink>
+                                  ))}
+                                </div>
+                              ) : (
+                                <NavLink
+                                  key={entry.name}
+                                  href={entry.path}
+                                  external={entry.external}
+                                  onClick={closeMenus}
+                                  className="block py-2 text-sm capitalize text-white/85"
+                                >
+                                  {entry.name}
+                                </NavLink>
+                              )
+                            )}
+                          </div>
+                        </motion.div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <Link
+                href="/contact-us"
+                onClick={closeMenus}
+                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-bold text-[#0f3d2e]"
+              >
+                Contact Us
+                <i className="fi fi-rr-arrow-small-right" />
+              </Link>
+
+              <p className="mt-8 text-xs text-white/60">
+                Redefining Africa&apos;s Commodity Supply Chain
+              </p>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
+
 export default Navbar;

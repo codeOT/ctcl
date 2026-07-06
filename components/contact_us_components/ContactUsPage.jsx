@@ -77,7 +77,7 @@ const ContactUsPage = () => {
     return () => clearTimeout(timer);
   }, [loading]);
   return (
-    <section className="mt-[30px] tab-s:mt-[70px] flex flex-col gap-10 p-[5vw]">
+    <section className="mt-[30px] flex flex-col gap-10 p-[5vw] phone:gap-8 phone:px-[4vw] phone:pt-24 tab-s:mt-[70px]">
       <div id="about-header" className="">
         <section className="w-[50%] tab-s:w-full">
           <motion.h1
@@ -85,7 +85,7 @@ const ContactUsPage = () => {
             viewport={{ once: true }}
             initial={{ opacity: 0, x: 100 }}
             transition={{ duration: 0.5, delay: 0 }}
-            className="text-5xl font-medium"
+            className="page-header-title phone:text-3xl"
           >
             Contact Us
           </motion.h1>

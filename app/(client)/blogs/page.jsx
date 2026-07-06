@@ -47,7 +47,7 @@ const page = async () => {
   return !blogs?.length ? (
     notFound()
   ) : (
-    <section className="flex flex-col gap-[5vw] px-[7vw] py-[70px]">
+    <section className="flex flex-col gap-[5vw] px-[7vw] py-[70px] phone:gap-8 phone:px-[5vw] phone:py-12 pt-24 phone:pt-20">
       <div className=" flex h-[40vw] tab:h-[50vw] phone:h-[40vh] rounded-xl  overflow-hidden ">
         <FullImgBlogCard
           blog_id={blogs[0].blog_id}

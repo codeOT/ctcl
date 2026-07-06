@@ -33,6 +33,12 @@ export const metadata = {
   type: "website",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 const RootLayout = ({ children }) => {
   return (
     <html lang="en" suppressHydrationWarning>

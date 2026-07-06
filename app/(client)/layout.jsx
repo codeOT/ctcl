@@ -18,7 +18,7 @@ const layout = ({ children }) => {
         <Toaster />
         <Navbar />
         <ScrollToTop />
-        <div>{children}</div>
+        <div className="min-w-0 overflow-x-hidden">{children}</div>
         <Footer />
         {/* <CommodityTradePrices /> */}
       </ClientAppContextProvider>
