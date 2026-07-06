@@ -9,8 +9,8 @@ import { staggerContainer, viewportOnce } from "@utils/homeAnimations";
 const milestonesData = [
   {
     id: "export",
-    countTo: 100,
-    suffix: "k",
+    countTo: 3000,
+    suffix: "+",
     label: "Metric tonnes exported across the globe",
     image: assets.coffee_img,
     alt: "Coffee beans prepared for export",

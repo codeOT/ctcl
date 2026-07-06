@@ -18,8 +18,9 @@ const page = () => {
       <AboutUs />
       <VisionMission />
       <Operations />
-      <MediaGallery />
       <Partners />
+      <MediaGallery />
+      
     </div>
   );
 };
