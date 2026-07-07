@@ -101,7 +101,7 @@ const ServicesGrid = () => {
                   {service.title}
                 </h3>
                 <p
-                  className={`mt-3 flex-1 text-sm leading-6 ${
+                  className={`mt-3 flex-1 text-sm leading-6 text-justify ${
                     isActive ? "text-white/90" : "text-slate-600"
                   }`}
                 >

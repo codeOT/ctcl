@@ -37,7 +37,7 @@ const Overview = () => {
 
         <motion.p
           variants={revealUp(0)}
-          className="mt-6 text-sm leading-7 text-slate-600"
+          className="mt-6 text-sm leading-7 text-justify text-slate-600"
         >
           We operate across the full agricultural value chain — from plantation
           and sourcing through processing, storage, and export. Our soft

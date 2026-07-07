@@ -186,7 +186,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative h-[100dvh] min-h-[100dvh] w-full overflow-hidden text-center text-white">
+    <section className="relative h-[85dvh] min-h-[85dvh] w-full overflow-hidden text-center text-white">
       <motion.div
         className="flex h-full"
         animate={{ x: `-${activeIndex * 100}%` }}

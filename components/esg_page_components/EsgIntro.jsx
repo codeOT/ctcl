@@ -13,7 +13,7 @@ const EsgIntro = () => {
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
-        className="mx-auto max-w-4xl text-center"
+        className="mx-auto max-w-4xl text-justify"
       >
         <ReadMoreContent
           paragraphs={[esgOpening]}

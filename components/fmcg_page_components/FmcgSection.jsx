@@ -82,7 +82,7 @@ const FmcgSection = ({ id, product, imageLeft, creamBg, cta }) => {
             <motion.p
               key={paragraph.slice(0, 32)} 
               variants={revealUp(0)}
-              className="mt-4 text-sm leading-7 text-slate-600 phone:text-sm phone:leading-6"
+              className="mt-4 text-sm text-justify leading-7 text-slate-600 phone:text-sm phone:leading-6"
             >
               {paragraph}
             </motion.p>

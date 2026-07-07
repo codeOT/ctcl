@@ -45,7 +45,7 @@ const Hero = () => {
             variants={revealUp(0.12)}
             initial="hidden"
             animate="visible"
-            className="mt-5 max-w-lg text-sm leading-7 text-white/80"
+            className="mt-5 max-w-lg text-sm text-justify leading-7 text-white/80"
           >
             Delivering quality agricultural commodities from West Africa to
             global partners. Our trade desk connects producers, processors, and

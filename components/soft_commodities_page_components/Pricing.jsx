@@ -47,7 +47,7 @@ const Pricing = () => {
 
           <motion.p
             variants={revealUp(0)}
-            className="mt-4 text-sm leading-7 text-slate-600"
+            className="mt-4 text-sm leading-7 text-justify text-slate-600"
           >
             We offer competitive pricing for soft commodities, with rates based
             on market conditions, product variety, and order volume. Our

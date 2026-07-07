@@ -78,7 +78,7 @@ const SectionText = ({ section, className = "" }) => (
     <ReadMoreContent
       paragraphs={section.paragraphs}
       previewCount={1}
-      className="mt-5"
+      className="mt-5 text-justify"
     />
   </motion.div>
 );

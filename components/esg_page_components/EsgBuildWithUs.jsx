@@ -14,7 +14,7 @@ const EsgBuildWithUs = () => {
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
-        className="mx-auto max-w-3xl text-center"
+        className="mx-auto max-w-3xl text-justify"
       >
         <h2 className="text-3xl font-bold text-[#0f3d2e] phone:text-2xl">
           {esgBuildWithUs.title}

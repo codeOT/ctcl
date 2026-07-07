@@ -31,7 +31,7 @@ const EsgLookingAhead = () => {
         <ReadMoreContent
           paragraphs={esgLookingAhead.paragraphs}
           previewCount={1}
-          className="mt-8"
+          className="mt-8 text-justify"
         />
       </motion.div>
     </section>

@@ -32,7 +32,7 @@ const EsgStandards = () => {
         <ReadMoreContent
           paragraphs={esgStandards.paragraphs}
           previewCount={1}
-          className="mt-8"
+          className="mt-8 text-justify"
           paragraphClassName="text-sm leading-7 text-white/80 phone:leading-6"
           light
         />

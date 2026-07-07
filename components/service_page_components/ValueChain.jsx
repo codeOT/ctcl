@@ -27,7 +27,7 @@ const ValueChain = () => {
           viewport={viewportOnce}
           className="mx-auto mt-4 h-1 w-16 origin-center bg-secondary"
         />
-        <p className="mt-5 text-sm leading-7 text-slate-600">
+        <p className="mt-5 text-sm leading-7  text-slate-600">
           Our integrated service model covers every stage of the commodity
           journey — ensuring quality, traceability, and timely delivery at each
           step.
@@ -56,7 +56,7 @@ const ValueChain = () => {
                 <h3 className="text-sm font-bold text-[#0f3d2e] phone:text-base">
                   {service.title}
                 </h3>
-                <p className="mt-1 hidden text-xs leading-5 text-slate-500 tab-m:block">
+                <p className="mt-1 hidden text-xs leading-5  text-slate-500 tab-m:block">
                   {service.desc.split(".")[0]}.
                 </p>
               </div>

@@ -43,7 +43,7 @@ const ServicesHero = () => {
             variants={revealUp(0.16)}
             initial="hidden"
             animate="visible"
-            className="mt-5 max-w-lg text-sm leading-7 text-white/80"
+            className="mt-5 max-w-lg text-sm text-justify leading-7 text-white/80"
           >
             We deliver practical commodity services across plantation support,
             storage, processing, supply, and import/export execution — connecting
