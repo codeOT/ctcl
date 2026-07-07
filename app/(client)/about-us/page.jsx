@@ -49,7 +49,7 @@ const page = () => {
         <Subsidiary />
       </div>
 
-      <OurGallerySection />
+      {/* <OurGallerySection /> */}
       <CompanyProfile />
     </section>
   );
