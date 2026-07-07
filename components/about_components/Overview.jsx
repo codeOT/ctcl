@@ -13,8 +13,7 @@ import {
 
 const stats = [
   { value: "2020", label: "Year Established" },
-  { value: "1000MT+", label: "Cashew Export Capacity" },
-  { value: "5000MT", label: "Cocoa Beans Per Annum" },
+  { value: "1000MT+", label: "Cashew Export per Annum" },
   { value: "End-to-End", label: "Value Chain Coverage" },
 ];
 
