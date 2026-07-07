@@ -107,10 +107,11 @@ const Overview = () => {
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
-        className="mt-16 grid grid-cols-4 gap-4 tab-m:grid-cols-2 phone:grid-cols-2"
+        className="mt-16 grid grid-cols-3 gap-4 tab-m:grid-cols-2 phone:grid-cols-2"
       >
         {stats.map((stat, index) => (
-          <motion.div
+          <div className="">
+            <motion.div
             key={stat.label}
             variants={cardReveal(index * 0.06)}
             className="rounded-2xl border border-[#0f3d2e]/10 bg-white px-5 py-6 text-center shadow-[0_8px_24px_rgba(15,61,46,0.06)]"
@@ -122,6 +123,7 @@ const Overview = () => {
               {stat.label}
             </p>
           </motion.div>
+          </div>
         ))}
       </motion.div>
     </section>
