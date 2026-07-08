@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import { revealUp } from "@utils/homeAnimations";
 
-const REFRESH_MS = 60_000;
+const REFRESH_MS = 20 * 60 * 1000; // 20 minutes
 
 const HeroCommodityPrices = () => {
   const [commodities, setCommodities] = useState([]);

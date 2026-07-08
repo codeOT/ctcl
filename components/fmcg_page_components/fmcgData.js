@@ -88,4 +88,38 @@ export const fmcgProducts = [
       external: false,
     },
   },
+  {
+    slug: "noddles",
+    title: "Cardinal Treats Noddles",
+    tagline: "Quality Noddles for Everyday Meals",
+    description: [
+      "Cardinal Treats Noddles extends our FMCG range into a staple category loved by households, caterers, and food service operators across Africa and beyond.",
+      "We focus on consistent quality, careful processing, and packaging suited for retail shelves and bulk supply — delivering dependable noddles that cook well and meet everyday consumer expectations.",
+      "We are building distribution partnerships to bring Cardinal Treats Noddles to wholesalers, retailers, and institutional buyers across West Africa and export markets.",
+    ],
+    image: assets.pasta,
+    alt: "Cardinal Treats noddles",
+    cta: {
+      label: "Enquire About Pasta",
+      href: "/contact-us",
+      external: false,
+    },
+  },
+  {
+    slug: "pasta",
+    title: "Cardinal Treats Pasta",
+    tagline: "Quality Pasta for Everyday Meals",
+    description: [
+      "Cardinal Treats Pasta extends our FMCG range into a staple category loved by households, caterers, and food service operators across Africa and beyond.",
+      "We focus on consistent quality, careful processing, and packaging suited for retail shelves and bulk supply — delivering dependable pasta that cooks well and meets everyday consumer expectations.",
+      "We are building distribution partnerships to bring Cardinal Treats Pasta to wholesalers, retailers, and institutional buyers across West Africa and export markets.",
+    ],
+    image: assets.pasta,
+    alt: "Cardinal Treats pasta",
+    cta: {
+      label: "Enquire About Pasta",
+      href: "/contact-us",
+      external: false,
+    },
+  },
 ];
