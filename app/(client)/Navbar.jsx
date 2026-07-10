@@ -31,6 +31,7 @@ const navItems = [
   { name: "ESG", path: "/about-us/esg" },
   { name: "Subsidiaries", path: "/about-us/subsidiary" },
   { name: "FMCG", path: "/fmcg" },
+  { name: "Commercial Paper", path: "/commercial-paper" },
 ];
 
 const lightNavPaths = [
@@ -38,6 +39,7 @@ const lightNavPaths = [
   "/about-us",
   "/blogs",
   "/fmcg",
+  "/commercial-paper",
   "/contact-us",
   "/privacy-policy",
   "/cookie-policy",
@@ -99,6 +101,7 @@ const Navbar = () => {
       return "Media";
     }
     if (pathname.startsWith("/fmcg")) return "FMCG";
+    if (pathname.startsWith("/commercial-paper")) return "Commercial Paper";
     return null;
   };
 

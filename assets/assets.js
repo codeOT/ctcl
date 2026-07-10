@@ -86,6 +86,7 @@ import ctcashews from "./Cardinal Treats Cashew Kernels.jpg.jpeg";
 import ctrice from "./Cardinal Treats Rice.jpg.jpeg";
 import ctoil from "./ct oil.png";
 import agrohack from "./agrohack.jpg";
+import ctclcp from "./CT Commercial Paper Infographic.png";
 
 export const url = " http://cardinaltorch.com";
 
@@ -169,6 +170,7 @@ export const assets = {
   industry,
   agrohack,
   pasta,
+  ctclcp,
   default_profile_img:
     "https://utfs.io/f/7wGKpe9yAmvsyZSYh6xikucFQWzwOeSRqNth9YvdAK53b84V",
 };

@@ -26,6 +26,9 @@ export default async function sitemap() {
       url: `${process.env.NEXTAUTH_URL}/contact-us`,
     },
     {
+      url: `${process.env.NEXTAUTH_URL}/commercial-paper`,
+    },
+    {
       url: `${process.env.NEXTAUTH_URL}/services`,
     },
     {
