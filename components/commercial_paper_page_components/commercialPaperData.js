@@ -11,7 +11,7 @@ export const commercialPaperHeadline =
   "NOW OPEN: Cardinal Torch Launches Series 1 of its ₦30 Billion Commercial Paper Issuance Programme";
 
 export const articleImage = {
-  src: assets.ctclcp,
+  src: assets.fsdh,
   alt: "Cardinal Torch Commercial Paper issuance infographic",
   caption:
     "Series 1 under Cardinal Torch's ₦30 Billion Commercial Paper Issuance Programme",

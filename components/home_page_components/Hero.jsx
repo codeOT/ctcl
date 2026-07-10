@@ -123,7 +123,7 @@ const HeroSlideContent = ({ slide, isActive }) => {
           {slide.subtitle && (
             <motion.p
               variants={revealUp(0.2)}
-              className="max-w-2xl px-2 text-lg font-medium text-white/90 phone:mb-2 phone:text-sm mb-8 tab-s:mb-4"
+              className="mb-8 max-w-2xl px-2 text-lg font-medium text-white/90 phone:mb-2 phone:text-sm tab-s:mb-4"
             >
               {slide.subtitle}
             </motion.p>

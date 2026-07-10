@@ -71,6 +71,7 @@ import alhaji from "./Alhaji.jpeg"
 import pay from "./pay.png"
 import industry from "./industry.jpg"
 import pasta from "./pasta.png"
+import fsdh from "./FSDH Infographic.png"
 
 
 
@@ -171,6 +172,7 @@ export const assets = {
   agrohack,
   pasta,
   ctclcp,
+  fsdh,
   default_profile_img:
     "https://utfs.io/f/7wGKpe9yAmvsyZSYh6xikucFQWzwOeSRqNth9YvdAK53b84V",
 };

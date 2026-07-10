@@ -19,6 +19,7 @@ import {
 const CommercialPaperPost = () => {
   return (
     <section className="pb-12 pt-24 phone:pt-20">
+     
       <div className="flex h-full flex-col items-center gap-7 bg-slate-100 px-8 pb-10 pt-[120px] phone:px-5 phone:pt-[100px]">
         <h1 className="section-big-text w-[60%] text-center phone:w-full">
           {commercialPaperHeadline}
@@ -36,10 +37,10 @@ const CommercialPaperPost = () => {
             <p className="whitespace-nowrap">{postMeta.author}</p>
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* <div className="flex items-center gap-3">
             <i className="fi fi-sr-calendar-day" aria-hidden />
             <p className="whitespace-nowrap">{postMeta.publishedDate}</p>
-          </div>
+          </div> */}
 
           <div className="flex items-center gap-3">
             <i className="fi fi-sr-folder-open" aria-hidden />
@@ -48,16 +49,28 @@ const CommercialPaperPost = () => {
         </div>
       </div>
 
-     
-
       <article className="blog-content mx-auto mt-8 w-[65%] phone:w-[90%]">
+         <div className="mt-8 flex flex-wrap gap-4">
+                <a
+                  href={informationMemorandum.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0f3d2e] px-6 py-3 text-sm font-semibold !text-white no-underline transition hover:bg-primary"
+                >
+                  {informationMemorandum.downloadLabel}
+                  <i className="fi fi-rr-download" aria-hidden />
+                </a>
+      
+                
+              </div>
         {commercialPaperAnnouncement.paragraphs.map((paragraph) => (
           <p key={paragraph.slice(0, 40)} className="mt-4">
             {paragraph}
           </p>
         ))}
 
-        <h2 className="mt-10 text-[25px] text-primary">{aboutCardinalTorch.title}</h2>
+        <h2 className="mt-10 section-header text-primary">{aboutCardinalTorch.title}</h2>
         {aboutCardinalTorch.paragraphs.map((paragraph) => (
           <p key={paragraph.slice(0, 40)} className="mt-4 ">
             {paragraph}
@@ -80,24 +93,24 @@ const CommercialPaperPost = () => {
             </li>
           ))}
         </ul>
- <div className="relative flex w-full flex-col py-7 phone:pb-3">
-        <div className="absolute top-0 -z-10 h-1/2 w-full bg-slate-100" />
 
-        <Image
-          src={articleImage.src}
-          alt={articleImage.alt}
-          width={0}
-          height={0}
-          sizes="100vw"
-          className="m-auto aspect-[13/8] min-h-[320px] w-[60%] border-4 border-white bg-white object-contain p-4 phone:w-[95%] tab-m:w-[70%]"
-        />
-        {articleImage.caption && (
-          <p className="mx-auto mt-4 max-w-2xl px-4 text-center text-sm text-slate-500">
-            {articleImage.caption}
-          </p>
-        )}
-      </div>
-        <h2 className="mt-10 text-primary ">{whyNow.title}</h2>
+        <div className="mt-10">
+          <Image
+            src={articleImage.src}
+            alt={articleImage.alt}
+            width={0}
+            height={0}
+            sizes="100vw"
+            className="w-full rounded-lg border border-slate-200 bg-white object-contain p-4"
+          />
+          {articleImage.caption && (
+            <p className="mt-4 text-center text-sm text-slate-500">
+              {articleImage.caption}
+            </p>
+          )}
+        </div>
+
+        <h2 className="mt-10 text-primary">{whyNow.title}</h2>
         {whyNow.paragraphs.map((paragraph) => (
           <p key={paragraph.slice(0, 40)} className="mt-4">
             {paragraph}
@@ -133,7 +146,7 @@ const CommercialPaperPost = () => {
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="inline-flex items-center gap-2 rounded-full bg-[#0f3d2e] px-6 py-3 text-sm font-semibold text-white transition hover:bg-primary"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0f3d2e] px-6 py-3 text-sm font-semibold !text-white no-underline transition hover:bg-primary"
           >
             {informationMemorandum.downloadLabel}
             <i className="fi fi-rr-download" aria-hidden />
