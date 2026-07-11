@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { assets } from "@assets/assets";
 import { lineGrow, revealUp } from "@utils/homeAnimations";
-import { commercialPaperHeadline } from "./commercialPaperData";
 
 const CommercialPaperHeader = () => {
   return (
@@ -16,11 +15,11 @@ const CommercialPaperHeader = () => {
         className="absolute inset-0"
       >
         <Image
-          src={assets.ctclcp}
+          src={assets.cpHero}
           alt=""
           fill
           priority
-          className="object-cover"
+          className="object-cover object-center"
         />
       </motion.div>
 
@@ -28,28 +27,38 @@ const CommercialPaperHeader = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="absolute inset-0 bg-[#0f3d2e]/80"
+        className="absolute inset-0 bg-gradient-to-t from-[#0f3d2e]/95 via-[#0f3d2e]/55 to-[#0f3d2e]/30"
       />
 
-      <div className="relative z-[1] w-full px-[5vw] pb-12 pt-28 phone:pb-8 phone:pt-24">
+      <div className="relative z-[1] w-full px-[5vw] pb-14 pt-28 phone:pb-10 phone:pt-24">
         <div className="mx-auto max-w-7xl">
-          <motion.span
+          <motion.p
             variants={revealUp(0)}
             initial="hidden"
             animate="visible"
-            className="inline-block rounded-full bg-secondary px-4 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-[#0f3d2e]"
+            className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary/90"
           >
             Now Open
-          </motion.span>
+          </motion.p>
 
           <motion.h1
             variants={revealUp(0.1)}
             initial="hidden"
             animate="visible"
-            className="page-header-title mt-5 max-w-5xl text-white phone:text-[1.65rem]"
+            className="page-header-title mt-3 max-w-4xl text-white"
           >
-            {commercialPaperHeadline}
+            Commercial Paper
           </motion.h1>
+
+          <motion.p
+            variants={revealUp(0.18)}
+            initial="hidden"
+            animate="visible"
+            className="mt-4 max-w-3xl text-base leading-relaxed text-white/85 phone:text-sm"
+          >
+             Cardinal Torch Launches Series 1 of its&apos;s ₦30 Billion Commercial Paper Issuance Programme
+            
+          </motion.p>
 
           <motion.div
             variants={lineGrow(0.28)}

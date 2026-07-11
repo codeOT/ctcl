@@ -3,6 +3,7 @@ import { assets } from "@assets/assets";
 import HeroCommodityPrices from "@components/home_page_components/HeroCommodityPrices";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import {
   revealUp,
@@ -14,7 +15,7 @@ const READY_TO_EAT_URL =
   process.env.NEXT_PUBLIC_READY_TO_EAT_URL ??
   "https://www.cardinaltreats.org/";
 
-const SLIDE_DURATION = 5000;
+const SLIDE_DURATION = 100000;
 
 const slides = [
   {
@@ -62,6 +63,27 @@ const slides = [
     ),
     subtitle:
       "Import, export, and trade solutions built on trust and reliability.",
+  },
+  {
+    id: "commercial-paper",
+    image: assets.cpHero,
+    kicker: "Now Open · Commercial Paper",
+    title: (
+      <>
+        Cardinal Torch Launches Series 1 of{" "}
+        <span className="font-semibold text-secondary">₦30 Billion</span>{" "}
+         Commercial Paper
+      </>
+    ),
+    subtitle:
+      "",
+    cta: {
+      label: "View Commercial Paper",
+      href: "/commercial-paper",
+      internal: true,
+    },
+    noOverlay: true,
+    imageClassName: "object-cover object-center",
   },
   {
     id: "rte",
@@ -129,20 +151,31 @@ const HeroSlideContent = ({ slide, isActive }) => {
             </motion.p>
           )}
 
-          {slide.cta && (
-            <motion.a
-              variants={revealUp(0.32)}
-              href={slide.cta.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="mt-2 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-bold text-[#0f3d2e] shadow-lg"
-            >
-              {slide.cta.label}
-              <i className="fi fi-rr-arrow-up-right text-sm" />
-            </motion.a>
-          )}
+          {slide.cta &&
+            (slide.cta.internal ? (
+              <motion.div variants={revealUp(0.32)}>
+                <Link
+                  href={slide.cta.href}
+                  className="mt-2 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-bold text-[#0f3d2e] shadow-lg transition hover:scale-[1.04] active:scale-[0.97]"
+                >
+                  {slide.cta.label}
+                  <i className="fi fi-rr-arrow-small-right text-sm" />
+                </Link>
+              </motion.div>
+            ) : (
+              <motion.a
+                variants={revealUp(0.32)}
+                href={slide.cta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.97 }}
+                className="mt-2 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-bold text-[#0f3d2e] shadow-lg"
+              >
+                {slide.cta.label}
+                <i className="fi fi-rr-arrow-up-right text-sm" />
+              </motion.a>
+            ))}
 
           {slide.productImage && (
             <motion.div
@@ -199,10 +232,14 @@ const Hero = () => {
           >
             <Image
               src={slide.image}
-              alt=""
+              alt={
+                slide.id === "commercial-paper"
+                  ? "Cardinal Torch Commercial Paper issuance"
+                  : ""
+              }
               priority={index < 2}
               fill
-              className="object-cover object-center select-none"
+              className={`select-none ${slide.imageClassName || "object-cover object-center"}`}
             />
             {!slide.noOverlay && (
               <>

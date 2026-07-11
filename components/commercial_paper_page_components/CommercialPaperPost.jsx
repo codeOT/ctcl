@@ -1,11 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { assets } from "@assets/assets";
 import {
   aboutCardinalTorch,
   articleImage,
   commercialPaperAnnouncement,
-  commercialPaperHeadline,
   financialHighlights,
   financialHighlightsIntro,
   informationMemorandum,
@@ -16,79 +14,66 @@ import {
   whyNow,
 } from "./commercialPaperData";
 
+const SectionTitle = ({ title, className = "mt-12" }) => (
+  <div className={className}>
+    <h2 className="section-header text-[#0f3d2e]">{title}</h2>
+    <div className="mt-4 h-1 w-16 bg-secondary" />
+  </div>
+);
+
 const CommercialPaperPost = () => {
   return (
-    <section className="pb-12 pt-24 phone:pt-20">
-     
-      <div className="flex h-full flex-col items-center gap-7 bg-slate-100 px-8 pb-10 pt-[120px] phone:px-5 phone:pt-[100px]">
-        <h1 className="section-big-text w-[60%] text-center phone:w-full">
-          {commercialPaperHeadline}
-        </h1>
-
-        <div className="flex flex-wrap items-center justify-center gap-5 text-gray-500 phone:gap-4">
-          <div className="flex items-center gap-3">
-            <Image
-              src={assets.logo_black}
-              width={30}
-              height={30}
-              alt="Cardinal Torch"
-              className="h-[30px] w-[30px] rounded-full object-contain phone:h-[26px] phone:w-[26px]"
-            />
-            <p className="whitespace-nowrap">{postMeta.author}</p>
-          </div>
-
-          {/* <div className="flex items-center gap-3">
-            <i className="fi fi-sr-calendar-day" aria-hidden />
-            <p className="whitespace-nowrap">{postMeta.publishedDate}</p>
-          </div> */}
-
-          <div className="flex items-center gap-3">
-            <i className="fi fi-sr-folder-open" aria-hidden />
-            <p className="whitespace-nowrap capitalize">{postMeta.category}</p>
-          </div>
+    <section className="pb-12">
+      <article className="mx-auto w-[65%] px-4 py-12 phone:w-[90%]">
+        <div className="flex flex-wrap gap-4">
+          <a
+            href={informationMemorandum.downloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            download
+            className="inline-flex items-center gap-2 rounded-full bg-[#0f3d2e] px-6 py-3 text-sm font-semibold !text-white no-underline transition hover:bg-primary"
+          >
+            {informationMemorandum.downloadLabel}
+            <i className="fi fi-rr-download" aria-hidden />
+          </a>
         </div>
-      </div>
 
-      <article className="blog-content mx-auto mt-8 w-[65%] phone:w-[90%]">
-         <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href={informationMemorandum.downloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0f3d2e] px-6 py-3 text-sm font-semibold !text-white no-underline transition hover:bg-primary"
-                >
-                  {informationMemorandum.downloadLabel}
-                  <i className="fi fi-rr-download" aria-hidden />
-                </a>
-      
-                
-              </div>
         {commercialPaperAnnouncement.paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 40)} className="mt-4">
+          <p
+            key={paragraph.slice(0, 40)}
+            className="mt-4 text-base leading-relaxed text-slate-700"
+          >
             {paragraph}
           </p>
         ))}
 
-        <h2 className="mt-10 section-header text-primary">{aboutCardinalTorch.title}</h2>
+        <SectionTitle title={aboutCardinalTorch.title} />
         {aboutCardinalTorch.paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 40)} className="mt-4 ">
+          <p
+            key={paragraph.slice(0, 40)}
+            className="mt-4 text-base leading-relaxed text-slate-700"
+          >
             {paragraph}
           </p>
         ))}
 
-        <h2 className="mt-10 text-primary">{whyCardinalTorch.title}</h2>
+        <SectionTitle title={whyCardinalTorch.title} />
         {whyCardinalTorch.paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 40)} className="mt-4">
+          <p
+            key={paragraph.slice(0, 40)}
+            className="mt-4 text-base leading-relaxed text-slate-700"
+          >
             {paragraph}
           </p>
         ))}
 
-        <h2 className="mt-10 text-primary">Financial Highlights</h2>
-        <p className="mt-4">{financialHighlightsIntro}</p>
-        <ul className="mt-4">
+        <SectionTitle title="Financial Highlights" />
+        <p className="mt-4 text-base leading-relaxed text-slate-700">
+          {financialHighlightsIntro}
+        </p>
+        <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-relaxed text-slate-700">
           {financialHighlights.map((item) => (
-            <li key={item.label} className="mt-3">
+            <li key={item.label}>
               <strong>{item.label}:</strong> {item.detail}
             </li>
           ))}
@@ -110,14 +95,17 @@ const CommercialPaperPost = () => {
           )}
         </div>
 
-        <h2 className="mt-10 text-primary">{whyNow.title}</h2>
+        <SectionTitle title={whyNow.title} />
         {whyNow.paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 40)} className="mt-4">
+          <p
+            key={paragraph.slice(0, 40)}
+            className="mt-4 text-base leading-relaxed text-slate-700"
+          >
             {paragraph}
           </p>
         ))}
 
-        <h2 className="mt-10 text-primary">Commercial Paper Issuance Overview</h2>
+        <SectionTitle title="Commercial Paper Issuance Overview" />
         <div className="mt-6 overflow-hidden rounded-lg border border-slate-200">
           {issuanceOverview.map((row, index) => (
             <div
@@ -131,11 +119,16 @@ const CommercialPaperPost = () => {
             </div>
           ))}
         </div>
-        <p className="mt-4 text-slate-600">{issuanceFootnote}</p>
+        <p className="mt-4 text-base leading-relaxed text-slate-600">
+          {issuanceFootnote}
+        </p>
 
-        <h2 className="mt-10 text-primary">{informationMemorandum.title}</h2>
+        <SectionTitle title={informationMemorandum.title} />
         {informationMemorandum.paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 40)} className="mt-4">
+          <p
+            key={paragraph.slice(0, 40)}
+            className="mt-4 text-base leading-relaxed text-slate-700"
+          >
             {paragraph}
           </p>
         ))}
@@ -161,7 +154,9 @@ const CommercialPaperPost = () => {
           </Link>
         </div>
 
-        <p className="mb-4 mt-10">Related Tags:</p>
+        <p className="mb-4 mt-12 text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
+          Related Tags:
+        </p>
         <div className="flex flex-wrap gap-4">
           {postMeta.tags.map((tag) => (
             <span

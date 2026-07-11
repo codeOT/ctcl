@@ -88,6 +88,7 @@ import ctrice from "./Cardinal Treats Rice.jpg.jpeg";
 import ctoil from "./ct oil.png";
 import agrohack from "./agrohack.jpg";
 import ctclcp from "./CT Commercial Paper Infographic.png";
+import cpHero from "./cp-hero.png";
 
 export const url = " http://cardinaltorch.com";
 
@@ -172,6 +173,7 @@ export const assets = {
   agrohack,
   pasta,
   ctclcp,
+  cpHero,
   fsdh,
   default_profile_img:
     "https://utfs.io/f/7wGKpe9yAmvsyZSYh6xikucFQWzwOeSRqNth9YvdAK53b84V",
