@@ -25,9 +25,9 @@ const CommercialPaperFaqHeader = () => {
           animate="visible"
           className="text-3xl font-bold leading-tight text-[#1a1a1a] phone:text-2xl"
         >
-          Cardinal Torch ₦30 Billion
+          Cardinal Torch ₦30 Billion Commercial Paper Programme:
           <br />
-          Commercial Paper Programme:
+           Frequently Asked Questions (FAQs)
         </motion.h1>
 
         <motion.div
