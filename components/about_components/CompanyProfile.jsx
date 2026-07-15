@@ -7,7 +7,7 @@ import { revealUp, viewportOnce } from "@utils/homeAnimations";
 const CompanyProfile = () => {
   const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = "/Cardinal Torch Company Limited Profile 2026.pdf";
+    link.href = "/Cardinal Torch Company profile.pdf";
     link.download = "CARDINAL TORCH COMPANY PROFILE 2026.pdf";
     document.body.appendChild(link);
     link.click();
