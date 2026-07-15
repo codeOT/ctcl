@@ -31,7 +31,11 @@ const navItems = [
   { name: "ESG", path: "/about-us/esg" },
   { name: "Subsidiaries", path: "/about-us/subsidiary" },
   { name: "FMCG", path: "/fmcg" },
-  { name: "Commercial Paper", path: "/commercial-paper" },
+  {
+    name: "Commercial Paper",
+    path: "/commercial-paper",
+    dropdown: [{ name: "FAQ", path: "/commercial-paper/faq" }],
+  },
 ];
 
 const lightNavPaths = [
