@@ -15,7 +15,7 @@ const READY_TO_EAT_URL =
   process.env.NEXT_PUBLIC_READY_TO_EAT_URL ??
   "https://www.cardinaltreats.org/";
 
-const SLIDE_DURATION = 100000;
+const SLIDE_DURATION = 6000;
 
 const slides = [
   {
