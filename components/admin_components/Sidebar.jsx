@@ -39,6 +39,11 @@ const Sidebar = () => {
       path: "/admin/gallery",
     },
     {
+      icon: "play",
+      title: "Videos",
+      path: "/admin/videos",
+    },
+    {
       icon: "users",
       title: "Employees",
       path: "/admin/employees",

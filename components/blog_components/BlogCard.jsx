@@ -18,7 +18,7 @@ const BlogCard = ({
     day: "numeric",
   });
 
-  const { first_name, last_name, profile_img } = author.personal_info;
+  const { first_name, last_name } = author.personal_info;
   return (
     <Link href={`/blogs/${blog_id}`} className="w-full h-full cursor-pointer">
       <div className="relative bg-gray-500 aspect-[13/8] rounded-md overflow-hidden ">
@@ -43,14 +43,7 @@ const BlogCard = ({
       <p className="text-sm leading-tight line-clamp-3 text-gray-500 mt-1">
         {desc}
       </p>
-      <div className="flex gap-2 items-center mt-3">
-        <img
-          src={profile_img}
-          alt=""
-          className="w-6 h-6 object-cover rounded-full"
-        />
-        <p className="text-sm text-gray-500 capitalize  line-clamp-1">{`${first_name} ${last_name} • ${date}`}</p>
-      </div>
+      <p className="mt-3 text-sm capitalize text-gray-500 line-clamp-1">{`${first_name} ${last_name} • ${date}`}</p>
     </Link>
   );
 };
