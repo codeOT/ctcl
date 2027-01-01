@@ -2,6 +2,10 @@ import { emailRegex } from "@utils";
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+const RECIPIENTS = {
+  default: "info@cardinaltorch.com",
+};
+
 const html = (name, email, message, company, number) => {
   return `
     <h1>Message from ${name}</h1>
@@ -25,6 +29,8 @@ export async function POST(request) {
     company: formData.get("company"),
     message: formData.get("message"),
   };
+  const recipientKey = formData.get("recipient") || "default";
+  const to = RECIPIENTS[recipientKey] || RECIPIENTS.default;
 
   if (!sender.name) {
     return NextResponse.json(
@@ -50,7 +56,7 @@ export async function POST(request) {
     return NextResponse.json(
       {
         success: false,
-        message: "Please enter your name",
+        message: "Please enter a message",
       },
       { status: 400 }
     );
@@ -70,7 +76,7 @@ export async function POST(request) {
 
     const mailData = {
       from: { name: sender.name, address: sender.email },
-      to: "info@cardinaltorch.com",
+      to,
       subject: `Message from ${sender.name} || ${sender.email}`,
       html: html(
         sender.name,

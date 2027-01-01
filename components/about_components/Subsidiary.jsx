@@ -21,7 +21,7 @@ const subsidiaries = [
   {
     name: "Cardinal Torch UK",
     logo: assets.logo_black,
-    desc: "International trade and market access for African-sourced commodities.",
+    desc: "A London-based trade intermediary and procurement company connecting Sub-Saharan African and European commodity markets.",
   },
 ];
 

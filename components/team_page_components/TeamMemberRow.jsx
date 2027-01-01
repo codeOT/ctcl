@@ -56,10 +56,10 @@ const TeamMemberRow = ({ member, imageLeft }) => {
         }`}
         aria-hidden
       />
-      <h3 className="line-clamp-2 text-sm font-bold leading-snug capitalize text-[#0f3d2e] sm:text-base">
+      <h2 className="line-clamp-2 text-sm font-bold leading-snug capitalize text-[#0f3d2e] sm:text-base">
         {member.name}
-      </h3>
-      <p className="mt-1 line-clamp-2 text-xs font-semibold capitalize leading-snug text-[#0f3d2e] sm:text-sm">
+      </h2>
+      <p className=" line-clamp-2 text-xs font-semibold capitalize leading-snug text-[#0f3d2e] sm:text-sm">
         {member.role}
       </p>
       <p className="mt-2 min-h-0 flex-1 text-xs leading-5 text-slate-600 line-clamp-[6] sm:text-sm sm:leading-6 sm:line-clamp-5">

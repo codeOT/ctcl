@@ -63,12 +63,37 @@ const NewsLetterPopUp = () => {
 
   useEffect(() => {
     const nlRes = getCookie(newsLetterCookie);
+    if (nlRes) return undefined;
 
-    const timer = setTimeout(() => {
-      if (!nlRes) {
-        document.getElementById("newsletter-popup").showModal();
+    let timer;
+    let delayedTimer;
+
+    const showNewsletter = () => {
+      if (!getCookie(newsLetterCookie)) {
+        document.getElementById("newsletter-popup")?.showModal();
       }
-    }, 3000);
+    };
+
+    const startTimer = () => {
+      timer = setTimeout(showNewsletter, 3000);
+    };
+
+    if (document.getElementById("home-thank-you-popup")) {
+      const onThankYouClosed = () => {
+        delayedTimer = setTimeout(showNewsletter, 3000);
+      };
+      window.addEventListener("home-thank-you-closed", onThankYouClosed, {
+        once: true,
+      });
+
+      return () => {
+        clearTimeout(timer);
+        clearTimeout(delayedTimer);
+        window.removeEventListener("home-thank-you-closed", onThankYouClosed);
+      };
+    }
+
+    startTimer();
 
     return () => clearTimeout(timer);
   }, []);

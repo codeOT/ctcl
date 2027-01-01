@@ -89,6 +89,7 @@ import ctoil from "./ct oil.png";
 import agrohack from "./agrohack.jpg";
 import ctclcp from "./CT Commercial Paper Infographic.png";
 import cpHero from "./cp-hero.png";
+import endOfYearThankYou from "./end-of-year-thank-you-note.png";
 
 export const url = " http://cardinaltorch.com";
 
@@ -175,6 +176,7 @@ export const assets = {
   ctclcp,
   cpHero,
   fsdh,
+  endOfYearThankYou,
   default_profile_img:
     "https://utfs.io/f/7wGKpe9yAmvsyZSYh6xikucFQWzwOeSRqNth9YvdAK53b84V",
 };

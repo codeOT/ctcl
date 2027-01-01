@@ -7,9 +7,21 @@ import Image from "next/image";
 import { emailRegex } from "@utils";
 import toast from "react-hot-toast";
 import axios from "axios";
+const UK_SITE_URL =
+  process.env.NEXT_PUBLIC_UK_SITE_URL || "https://www.cardinaltorch.co.uk";
+
 const Footer = () => {
   const pathname = usePathname();
   const [home, setHome] = useState(true);
+
+  const contactEmail = "info@cardinaltorch.com";
+  const contactAddress =
+    "19b, Sinari Daranijo, Victoria Island, Lagos, Nigeria.";
+  const contactPhone = {
+    label: "+234-904-024-4446",
+    href: "tel:+2349040244446",
+  };
+
   useEffect(() => {
     if (pathname == "/") {
       return setHome(true);
@@ -115,6 +127,14 @@ const Footer = () => {
               >
                 Our Gallery
               </Link>
+              <a
+                href={UK_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer hover:underline"
+              >
+                Cardinal Torch Company UK Limited
+              </a>
             </ul>
           </div>
 
@@ -175,10 +195,10 @@ const Footer = () => {
             <ul className="flex flex-col gap-2">
               <li>Need any help?</li>
               <Link
-                href="mailto:info@cardinaltorch.com"
+                href={`mailto:${contactEmail}`}
                 className="hover:underline cursor-pointer"
               >
-                info@cardinaltorch.com
+                {contactEmail}
               </Link>
             </ul>
           </div>
@@ -190,14 +210,12 @@ const Footer = () => {
             <h2 className="text-white font-extralight">GET IN TOUCH</h2>
             <ul className="flex flex-col gap-2">
               <Link
-                href="tel:+2349040244446"
+                href={contactPhone.href}
                 className="hover:underline cursor-pointer"
               >
-                +234-904-024-4446
+                {contactPhone.label}
               </Link>
-              <li className=" ">
-                19b, Sinari Daranijo, Victoria Island, Lagos, Nigeria.
-              </li>
+              <li className=" ">{contactAddress}</li>
             </ul>
           </div>
         </div>

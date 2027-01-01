@@ -8,13 +8,13 @@ import Image from "next/image";
 
 const navItems = [
   { name: "Home", path: "/" },
-    {
+  {
     name: "About Us",
     path: "/about-us",
     dropdown: [
       { name: "Our Story", path: "/about-us/our-story" },
       { name: "Our Team", path: "/about-us/team" },
-      { name: "Our Gallery", path: "/about-us/gallery" },
+      { name: "ESG", path: "/about-us/esg" },
     ],
   },
   {
@@ -24,18 +24,27 @@ const navItems = [
       { name: "Service", path: "/services" },
       { name: "Soft Commodities", path: "/services/sesame-trade" },
       { name: "Hard Commodities", path: "/services/hard-commodities" },
+      {
+        name: "Commercial Paper",
+        path: "/commercial-paper",
+        children: [{ name: "FAQ", path: "/commercial-paper/faq" }],
+      },
     ],
   },
-
-  { name: "Media", path: "/blogs" },
-  { name: "ESG", path: "/about-us/esg" },
-  { name: "Subsidiaries", path: "/about-us/subsidiary" },
-  { name: "FMCG", path: "/fmcg" },
   {
-    name: "Commercial Paper",
-    path: "/commercial-paper",
-    dropdown: [{ name: "FAQ", path: "/commercial-paper/faq" }],
+    name: "Media",
+    path: "/blogs",
+    dropdown: [
+      { name: "Blogs", path: "/blogs" },
+      { name: "Our Gallery", path: "/about-us/gallery" },
+    ],
   },
+  {
+    name: "Subsidiaries",
+    path: "/about-us/subsidiary",
+  },
+  { name: "Investor Relations", path: "/investor-relations" },
+  { name: "FMCG", path: "/fmcg" },
 ];
 
 const lightNavPaths = [
@@ -44,6 +53,7 @@ const lightNavPaths = [
   "/blogs",
   "/fmcg",
   "/commercial-paper",
+  "/investor-relations",
   "/contact-us",
   "/privacy-policy",
   "/cookie-policy",
@@ -74,6 +84,7 @@ const Navbar = () => {
   const pathname = usePathname();
   const [navIsOpen, setNavIsOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
+  const [openSubMenu, setOpenSubMenu] = useState(null);
   const [mobileOpenMenus, setMobileOpenMenus] = useState({});
   const [scrolled, setScrolled] = useState(false);
 
@@ -84,28 +95,34 @@ const Navbar = () => {
 
   const getActiveNavName = () => {
     if (pathname === "/") return "Home";
-    if (pathname.startsWith("/about-us/subsidiary")) return "Subsidiaries";
-    if (pathname.startsWith("/about-us/esg")) return "ESG";
+    if (pathname.startsWith("/about-us/subsidiary")) {
+      return "Subsidiaries";
+    }
     if (
       pathname === "/about-us" ||
       pathname.startsWith("/about-us/our-story") ||
       pathname.startsWith("/about-us/team") ||
-      pathname.startsWith("/about-us/gallery")
+      pathname.startsWith("/about-us/esg")
     ) {
       return "About Us";
     }
     if (
       pathname === "/services" ||
       pathname.startsWith("/services/sesame-trade") ||
-      pathname.startsWith("/services/hard-commodities")
+      pathname.startsWith("/services/hard-commodities") ||
+      pathname.startsWith("/commercial-paper")
     ) {
       return "Products & Services";
     }
-    if (pathname === "/blogs" || pathname.startsWith("/blogs/")) {
+    if (
+      pathname === "/blogs" ||
+      pathname.startsWith("/blogs/") ||
+      pathname.startsWith("/about-us/gallery")
+    ) {
       return "Media";
     }
+    if (pathname.startsWith("/investor-relations")) return "Investor Relations";
     if (pathname.startsWith("/fmcg")) return "FMCG";
-    if (pathname.startsWith("/commercial-paper")) return "Commercial Paper";
     return null;
   };
 
@@ -129,6 +146,7 @@ const Navbar = () => {
 
   const closeMenus = () => {
     setOpenMenu(null);
+    setOpenSubMenu(null);
     setNavIsOpen(false);
     setMobileOpenMenus({});
   };
@@ -175,22 +193,70 @@ const Navbar = () => {
     }
 
     return (
-      <ul className="min-w-[220px] py-2">
-        {navItem.dropdown.map((entry) => (
-          <li key={entry.name}>
-            <NavLink
-              href={entry.path}
-              external={entry.external}
-              onClick={closeMenus}
-              className="flex items-center justify-between px-4 py-3 text-sm capitalize text-slate-700 transition hover:bg-[#f5f5f1] hover:text-[#0f3d2e]"
+      <ul className="relative min-w-[220px] py-2">
+        {navItem.dropdown.map((entry) =>
+          entry.children ? (
+            <li
+              key={entry.name}
+              className="relative"
+              onMouseEnter={() => setOpenSubMenu(entry.name)}
+              onMouseLeave={() => setOpenSubMenu(null)}
             >
-              {entry.name}
-              {entry.external && (
-                <i className="fi fi-rr-arrow-up-right text-xs opacity-50" />
-              )}
-            </NavLink>
-          </li>
-        ))}
+              <NavLink
+                href={entry.path}
+                onClick={closeMenus}
+                className={`flex items-center justify-between gap-3 px-4 py-3 text-sm capitalize transition ${
+                  openSubMenu === entry.name
+                    ? "bg-[#f5f5f1] text-[#0f3d2e]"
+                    : "text-slate-700 hover:bg-[#f5f5f1] hover:text-[#0f3d2e]"
+                }`}
+              >
+                {entry.name}
+                <i className="fi fi-rr-angle-small-right text-xs opacity-60" />
+              </NavLink>
+
+              <AnimatePresence>
+                {openSubMenu === entry.name && (
+                  <motion.div
+                    initial={{ opacity: 0, x: -6 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -4 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute left-full top-0 z-50 pl-1.5"
+                  >
+                    <ul className="min-w-[160px] overflow-hidden rounded-2xl border border-black/5 bg-white py-2 shadow-[0_20px_50px_rgba(0,0,0,0.12)]">
+                      {entry.children.map((child) => (
+                        <li key={child.name}>
+                          <NavLink
+                            href={child.path}
+                            onClick={closeMenus}
+                            className="block px-4 py-3 text-sm capitalize text-slate-700 transition hover:bg-[#f5f5f1] hover:text-[#0f3d2e]"
+                          >
+                            {child.name}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </li>
+          ) : (
+            <li key={entry.name}>
+              <NavLink
+                href={entry.path}
+                external={entry.external}
+                onClick={closeMenus}
+                className="flex items-center justify-between px-4 py-3 text-sm capitalize text-slate-700 transition hover:bg-[#f5f5f1] hover:text-[#0f3d2e]"
+              >
+                {entry.name}
+                {entry.external && (
+                  <i className="fi fi-rr-arrow-up-right text-xs opacity-50" />
+                )}
+              </NavLink>
+            </li>
+          )
+        )}
       </ul>
     );
   };
@@ -226,7 +292,12 @@ const Navbar = () => {
                     key={navItem.name}
                     className="relative"
                     onMouseEnter={() => hasDropdown && setOpenMenu(navItem.name)}
-                    onMouseLeave={() => hasDropdown && setOpenMenu(null)}
+                    onMouseLeave={() => {
+                      if (hasDropdown) {
+                        setOpenMenu(null);
+                        setOpenSubMenu(null);
+                      }
+                    }}
                   >
                     <NavLink
                       href={navItem.path}
@@ -259,7 +330,7 @@ const Navbar = () => {
                           transition={{ duration: 0.18 }}
                           className="absolute left-1/2 top-[calc(100%+8px)] z-50 -translate-x-1/2"
                         >
-                          <div className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.12)]">
+                          <div className="rounded-2xl border border-black/5 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.12)]">
                             {renderDropdownPanel(navItem)}
                           </div>
                         </motion.div>
